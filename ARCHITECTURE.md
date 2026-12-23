@@ -91,7 +91,7 @@ These are candidates from the brief. Record actual resolution and check each ite
 - [ ] Confirm @unlumen/progressive-blur and Command Menu against ui.unlumen.com installation docs, including @unlumen vs @unlumen-ui. Resolve any namespace mismatch before add.
 - [ ] Resolve Kokonut Uptime Card (CD-14) and AI Tool Calls via kokonutui.com/mcp. Verify public access, props and dependencies.
 - [ ] Check `https://motion-primitives.com/c/{name}.json` for animated-background, morphing-dialog and text-scramble. Verify sliding-number and disclosure via Motion Primitives CLI before import.
-- [ ] Inspect SmoothUI button-copy only. Reject any GSAP dependency, including transitive ones.
+- [x] Inspect SmoothUI button-copy only. Reject any GSAP dependency, including transitive ones.
 - [ ] Inspect every generated file and lockfile diff. Validate licenses, React 19 props, local paths, keyboard semantics and Tailwind v4 tokens. Strip hardcoded colors and gradients. Require zero `@bklitui/ui/charts` imports. Report unresolved items before substitution.
 
 ### M3 registry resolutions
@@ -151,6 +151,12 @@ Both registry JSON requests returned HTTP 200 in disposable staging. The React 1
 | Kokonut CD-14 `uptime-card` | [MCP](https://kokonutui.com/mcp) search_components and get_component resolved [uptime-card](https://kokonutui.com/r/uptime-card.json), v1.0.0, MIT, @dorianbaffier. Optional title, services (names, incidents and missing days), days, endDate, className and div props. Declares lucide-react. | The server slot accepts only sourced activity counts within 90 days of the latest record. Missing days carry no uptime claim. No demo data, incident defaults, Lucide or Radix. The page omits the slot entirely when activity is empty. |
 
 The process tabs reuse the existing animated-background without changes. The profile reads study dates, campus records and skill tiers directly from portfolio data. The portrait stays at its original path (85,463 bytes, progressive JPEG). No dependency changes.
+
+### M8 registry resolution
+
+The [SmoothUI Button Copy documentation](https://smoothui.dev/docs/components/button-copy) and [public button-copy JSON](https://smoothui.dev/r/button-copy.json) identify the component. The JSON declares motion and lucide-react. Its registry dependencies are smooth-button (Base UI React, class-variance-authority and motion), lib (motion) and tokens (no packages). The recursive registry audit and a disposable npm lock resolution with scripts disabled found no GSAP. The installed pnpm graph and project lockfile also contain no GSAP.
+
+The local adaptation uses the existing Phosphor CopyIcon, motion/react-m and native Clipboard API. It removes SmoothButton, Base UI, CVA, Lucide, upstream styles, icon animation and artificial loading delays. A synchronous guard and disabled pending state prevent concurrent writes. A polite status announces success with a 2,000ms reset timer. Failure leaves the address selectable and provides retry and manual instructions. Only this control needs a client boundary in the footer.
 
 ## Runtime boundaries
 

@@ -339,3 +339,31 @@ export const profile = {
 };
 
 export const activityTitle = "90-day activity";
+
+const mail = { label: portfolio.contact.email, href: "mailto:" + portfolio.contact.email };
+const channels = [
+  { label: portfolio.contact.phone, href: "tel:" + portfolio.contact.phone.replace(/[^+0-9]/g, "") },
+  { label: profile.github, href: portfolio.contact.github },
+  { label: profile.linkedin, href: portfolio.contact.linkedin },
+];
+
+export const contact = {
+  eyebrow: "07 / CONTACT",
+  heading: "Get in touch",
+  thesis: "Have a question about a project? Send me an email or connect on LinkedIn.",
+  hello: "Say hello",
+  mail,
+  channels,
+  copy: "Copy address",
+  pending: "Copying…",
+  copied: "Copied ✓",
+  retry: "Retry copy",
+  manual: "Select the email address and press ⌘C or Ctrl+C, or long-press it and choose Copy.",
+  sitemap: "Sitemap",
+  groups: [
+    { title: "Navigate", links: shell.sections.map(({ label, id }) => ({ label, href: "#" + id })) },
+    { title: "Projects", links: portfolio.projects.map(({ name }) => ({ label: name, href: "#work" })) },
+    { title: "Capabilities", links: portfolio.services.map(({ name }) => ({ label: name, href: "#services" })) },
+    { title: "Connect", links: [mail, ...channels, { label: shell.cv, href: portfolio.identity.resume }] },
+  ],
+};
