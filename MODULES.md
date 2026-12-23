@@ -105,10 +105,14 @@ For M2–M8 test each new section on desktop and at 390px, dark and light, keybo
 
 ## M7 · 05 Process and 06 Profile, affiliations and FAQ
 
-- [ ] M7 complete
+- [x] M7 complete
 - **Create** · `src/components/sections/process-section.tsx`, `src/components/sections/profile-faq-section.tsx`, `src/components/kokonutui/uptime-card.tsx` and `src/components/ui/disclosure.tsx`. Reuse `src/components/ui/animated-background.tsx` unchanged.
 - **Acceptance** · Four process tabs, portrait, studies, skills, CV, separate campus roles and five disclosures. Keep the Uptime Card (CD-14) hidden without verified activity.
 - **Verify** · G1–G4. Test roving focus, Home/End, tabpanel associations, Enter/Space and expanded states. Check missing portrait, absent history, Multan base, FAST NUCES Peshawar BS CS 2024–2028 expected and affiliation dates.
+
+- **Gates** · G1 design lint returned 0 errors and 0 warnings. G2 typecheck and ESLint passed. G3 e18e analyze exited 1 with nine inherited duplicate warnings (zero delta). No dependency, lockfile or animated-background changes. TSX scans found no raw hex, arbitrary colors or banned imports. G4 normal Turbopack could not bind its CSS worker port in the sandbox. `GITHUB_PAGES=true pnpm exec next build --webpack` passed and prerendered the root.
+- **Browser evidence** · Chromium at 1440/1024/1023/390px in dark, light and orchid passed all 12 combinations. Spec started selected. Left/Right wrapped, Home/End selected endpoints, Enter/Space activated, one tab remained tabbable and the associated panel and selected tab stayed visible. All five disclosures began closed and retained focus through Enter/Space toggles. Reduced motion, visible focus rings and 44px minimum targets passed. No horizontal overflow, console, page or hydration errors in normal runs. With scripting disabled at 390px, all four stages and five answers were readable.
+- **Records and guards** · Verified education and campus strings against portfolio.ts, AWS basic, Docker learning and the three profile links. Blocking the 85,463-byte portrait retained the name and study details inside the reserved 4:5 frame. The export omitted the activity card, unverified history headings and TODO text. An isolated React server render returned nothing for empty activity and limited 91 synthetic days to 90. Both preview roots returned HTTP 200 with M7 present. Registry audits are in ARCHITECTURE.md.
 
 ## M8 · 07 Contact, footer and release audit
 

@@ -143,6 +143,15 @@ All four public sources resolved. The diagram projects are authoring tools. Thei
 
 Both registry JSON requests returned HTTP 200 in disposable staging. The React 19 adaptations use tokenized inline SVG and typed rows. They omit the upstream animation, tooltip, D3 and lazy-child introspection code. No dependencies were added. Each series assumes comparable units. The server omits the figure when rows are empty. Otherwise each panel observes a 240px viewport margin, reserves 192px and retains its server-rendered table. A failed import reveals the table. Retry requests the module directly to bypass the cached lazy result.
 
+### M7 registry resolutions
+
+| Component | Source and audit | Local behavior |
+|---|---|---|
+| Motion Primitives `disclosure` | [Registry JSON](https://motion-primitives.com/c/disclosure.json) returned HTTP 200 before the shadcn 3.0 staging install. It declares only `motion`. | A native button controls a stable answer ID. Local `motion/react-m` animates height and opacity under domAnimation without projection. Reduced motion sets zero duration. A noscript paragraph exposes the answer. |
+| Kokonut CD-14 `uptime-card` | [MCP](https://kokonutui.com/mcp) search_components and get_component resolved [uptime-card](https://kokonutui.com/r/uptime-card.json), v1.0.0, MIT, @dorianbaffier. Optional title, services (names, incidents and missing days), days, endDate, className and div props. Declares lucide-react. | The server slot accepts only sourced activity counts within 90 days of the latest record. Missing days carry no uptime claim. No demo data, incident defaults, Lucide or Radix. The page omits the slot entirely when activity is empty. |
+
+The process tabs reuse the existing animated-background without changes. The profile reads study dates, campus records and skill tiers directly from portfolio data. The portrait stays at its original path (85,463 bytes, progressive JPEG). No dependency changes.
+
 ## Runtime boundaries
 
 **Theme and type.** Load only Inter Tight, Inter and JetBrains Mono via `next/font/google`. Never commit or subset Fontshare. Match DESIGN.md for all tokens and contrast, including --muted-strong on cards. No raw hex or arbitrary color brackets in TSX. Use @phosphor-icons/react for clients and @phosphor-icons/react/ssr on servers. Hide decorative icons and label controls. No lucide-react in custom code.

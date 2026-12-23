@@ -138,7 +138,13 @@ export const portfolio: Portfolio = {
   testimonials: [],
   activity: [],
   chartRows: [],
-  faq: [],
+  faq: [
+    { question: "Where are you based?", answer: "I’m based in Multan, Pakistan." },
+    { question: "What are you studying?", answer: "I’m studying computer science at FAST NUCES, Peshawar Campus. My coursework includes data structures, database systems, software engineering and computer networks." },
+    { question: "What do you use to build web applications?", answer: "I use React for the interface and FastAPI for the backend. My tools also include PostgreSQL and Redis." },
+    { question: "What do LeadMap and EduIG-Pipeline do?", answer: "LeadMap looks up places and scores leads using configurable rules. EduIG-Pipeline collects and processes data from public educational Instagram accounts for visualization." },
+    { question: "How can I contact you or get your CV?", answer: "You can reach me on LinkedIn or download my CV using the links in my profile." },
+  ],
 };
 
 export const servicesCopy = {
@@ -286,3 +292,50 @@ export const systems = {
     retry: "Retry chart",
   },
 };
+
+export const engineering = {
+  eyebrow: "05 / ENGINEERING PROCESS",
+  heading: "Engineering process",
+  thesis: "Here’s how I’d take a project from an initial question to a working handoff.",
+  tabs: "Proposed engineering stages",
+  handoff: "Handoff",
+  stages: [
+    {
+      label: "Spec",
+      explanation: "I’d start with a user task, map the data it needs and agree on what a successful result looks like.",
+      handoff: "A system sketch and acceptance criteria for the first prototype.",
+    },
+    {
+      label: "Build",
+      explanation: "I’d connect one interface to the API and test the complete task with sample data.",
+      handoff: "A working prototype and a list of assumptions to check.",
+    },
+    {
+      label: "Deploy",
+      explanation: "I’d check how the system handles invalid input and interrupted requests, then rehearse a release and rollback.",
+      handoff: "A release checklist with configuration and recovery steps.",
+    },
+    {
+      label: "Monitor",
+      explanation: "I’d identify which errors to log and walk through how to trace a failed request.",
+      handoff: "An operations guide covering what to watch and how to investigate failures.",
+    },
+  ],
+};
+
+export const profile = {
+  eyebrow: "06 / PROFILE",
+  heading: portfolio.identity.name,
+  thesis: "Computer science student based in " + portfolio.identity.location + ".",
+  portrait: "Portrait of " + portfolio.identity.name,
+  education: "Education",
+  skills: "Skills",
+  tiers: { proficient: "Proficient", tools: "Tools", basic: "Basic", learning: "Learning" },
+  links: "CV and profiles",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  campus: "Campus affiliations",
+  faq: "Frequently asked questions",
+};
+
+export const activityTitle = "90-day activity";
