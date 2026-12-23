@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/sections/hero-section";
+import { ServicesSection } from "@/components/sections/services-section";
 import { WorkSection } from "@/components/sections/work-section";
 import { shell } from "@/data/portfolio";
 
@@ -9,6 +10,8 @@ export default function Home() {
       {/* Temporary jump targets only. Replace individually as M3–M8 land. */}
       {shell.sections.slice(1).map(({ id, number, label }) => id === "work" ? (
         <WorkSection key={id} />
+      ) : id === "services" ? (
+        <ServicesSection key={id} />
       ) : (
         <section key={id} id={id} tabIndex={-1} aria-label={label}
           className="min-h-[calc(100svh-64px)] scroll-mt-16 border-b border-hairline px-4 py-16 md:px-6 lg:scroll-mt-[72px] lg:py-28">

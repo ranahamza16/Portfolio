@@ -122,6 +122,14 @@ The Motion Primitives `morphing-dialog` and `text-scramble` JSON endpoints retur
 
 Every local M4 component was audited for direct `framer-motion`, `lucide-react`, GSAP, animejs, measurement hooks, hardcoded color values and registry defaults. The local files use existing React, Motion, Lenis and `cn` dependencies only; the M4 package and lockfile diff is empty.
 
+### M5 registry resolution
+
+| Registry item | Verified source and declared dependencies | Local adaptation |
+|---|---|---|
+| `@magicui/bento-grid` | `https://magicui.design/r/bento-grid.json`, verified with `pnpm dlx shadcn@3.0 add https://magicui.design/r/bento-grid.json --yes` in a disposable staging project. The payload declares `@radix-ui/react-icons` and registry dependency `button`. | `src/components/ui/bento-grid.tsx` retains only the presentational grid and item slots. The action card, icon, button and motion styles were removed; no registry dependency remains in the app. Local React and `cn` are used with semantic `--hairline` and `--surface` tokens. No package or lockfile changes. |
+
+`src/components/sections/services-section.tsx` is a static Server Component. It uses SSR Phosphor duotone icons, the four data-owned proposed capabilities and skill tags, and a shared 1px grid seam. The cells contain no controls, destinations, hover affordance or client dependency. Commercial `[TODO]` values are kept in `src/data/portfolio.ts` outside the rendered service records.
+
 ## Runtime boundaries
 
 **Theme and type.** Load only Inter Tight, Inter and JetBrains Mono via `next/font/google`. Never commit or subset Fontshare. Match DESIGN.md for all tokens and contrast, including --muted-strong on cards. No raw hex or arbitrary color brackets in TSX. Use @phosphor-icons/react for clients and @phosphor-icons/react/ssr on servers. Hide decorative icons and label controls. No lucide-react in custom code.

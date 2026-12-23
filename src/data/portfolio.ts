@@ -13,9 +13,9 @@ type Project = {
 };
 type Service = {
   name: string;
-  scope: string;
-  pricing: string;
-  sla: string;
+  accessibleName: string;
+  description: string;
+  skills: readonly string[];
 };
 type Evidence<T> = T & { source: Link };
 
@@ -48,7 +48,7 @@ export type Portfolio = {
   chartRows: readonly Evidence<{ label: string; value: number; unit: string }>[];
 };
 
-const pending = { scope: "[TODO]", pricing: "[TODO]", sla: "[TODO]" };
+export const serviceCommercialTerms = { scope: "[TODO]", pricing: "[TODO]", sla: "[TODO]" } as const;
 
 export const portfolio: Portfolio = {
   identity: {
@@ -106,10 +106,30 @@ export const portfolio: Portfolio = {
     },
   ],
   services: [
-    { name: "Full-Stack Web Development", ...pending },
-    { name: "Backend APIs & Task Queues", ...pending },
-    { name: "Data Collection & Visualization", ...pending },
-    { name: "IT Infrastructure", ...pending },
+    {
+      name: "Full-Stack Web Development",
+      accessibleName: "Proposed capability: Full-Stack Web Development",
+      description: "Full-stack applications using FastAPI and React.",
+      skills: ["FastAPI", "React", "JavaScript"],
+    },
+    {
+      name: "Backend APIs & Task Queues",
+      accessibleName: "Proposed capability: Backend APIs & Task Queues",
+      description: "FastAPI and REST APIs, with asynchronous task queues demonstrated in LeadMap.",
+      skills: ["Python", "FastAPI", "REST APIs", "Celery"],
+    },
+    {
+      name: "Data Collection & Visualization",
+      accessibleName: "Proposed capability: Data Collection & Visualization",
+      description: "Collection and processing of public educational Instagram account data for a responsive analytics frontend.",
+      skills: ["Python", "Web scraping", "React"],
+    },
+    {
+      name: "IT Infrastructure",
+      accessibleName: "Proposed capability: IT Infrastructure",
+      description: "Infrastructure interests spanning Linux and Windows OS.",
+      skills: ["Linux", "Windows OS"],
+    },
   ],
   process: ["Architecture & Spec", "Rapid Prototype", "Production Hardening", "Handoff & Telemetry"],
   archive: [],
@@ -119,6 +139,14 @@ export const portfolio: Portfolio = {
   activity: [],
   chartRows: [],
   faq: [],
+};
+
+export const servicesCopy = {
+  eyebrow: "03 / SERVICES",
+  heading: "Services",
+  thesis: "Proposed capabilities based on the tools and projects described in this portfolio.",
+  matrixLabel: "Proposed capabilities",
+  skillsLabel: "Verified skills",
 };
 
 // Shell copy is independent of the personal record and its verification guards.
