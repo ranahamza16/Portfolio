@@ -53,6 +53,8 @@ For M2–M8 test each new section on desktop and at 390px, dark and light, keybo
 ## M4 · 02 Selected work, dialogs and Throw Deck
 
 - [ ] M4 complete
+- **Accepted M3 visual deviation** · The hero’s Dithering shader renders as a masked lower band, leaving the text and project facts clear while preserving the animated backdrop.
+- **M4 asset prep** · Re-encoded public/leadmap.jpg as a 1536 × 1024 progressive JPEG at q80 with metadata removed. Size 13,821,446 → 378,809 bytes (97.3% smaller). SHA-256 d2d436082a40ddfd26ec150e56bc83abbf83b0731f2d438a893617ef9e956489 → 39d825be7af8814060f0cade6a2166b8cd569e8d9c241c8da1db8ae5a194f757. JPEG SOF2 verified and no APP metadata segments. public/eduig.jfif is 5,752 bytes, unchanged, so no optimization needed.
 - **Create** · `src/components/sections/work-section.tsx`, `src/components/ui/morphing-dialog.tsx`, `src/components/ui/text-scramble.tsx`, `src/components/ui/terminal.tsx`, `src/components/ui/border-beam.tsx`, `src/components/kokonutui/ai-tool-calls.tsx`, `src/components/kokonutui/card-stack.tsx`.
 - **Acceptance** · LeadMap and EduIG-Pipeline open separate accessible case studies. Label LeadMap workflow illustrative. No project links until verified, no empty archive. Reserve the trace integration for M6.
 - **Verify** · G1–G4. Check Explore Work destination, image failure, dismissal, focus restoration, touch scramble suppression and deck swipe, arrows and endpoints with fixture data. Confirm no placeholder links in export.
