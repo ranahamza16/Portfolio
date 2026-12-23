@@ -1,0 +1,92 @@
+name: Deploy portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pinned dependencies
+        run: |
+          npm install --global "$(node -p 'require("./package.json").packageManager')"
+          pnpm install --frozen-lockfile
+      - name: Check types and lint
+        run: |
+          pnpm typecheck
+          pnpm lint
+      - name: Export static site
+        env:
+          GITHUB_PAGES: 'true'
+        run: |
+          pnpm exec next build --webpack
+          test -s out/index.html
+          test -d out/_next/static
+          test -s out/resume.pdf
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: site
+          path: out/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: site
+          path: site
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ranahamza16/ranahamza16.github.io
+          ref: main
+          path: pages
+          ssh-key: ${{ secrets.PORTFOLIO_PAGES_DEPLOY_KEY }}
+      - name: Publish export to the Pages branch
+        run: |
+          test -s site/index.html
+          test -d site/_next/static
+          touch site/.nojekyll
+          # Only prune generated Next assets. Preserve unrelated files and history.
+          rsync -a --delete site/_next/ pages/_next/
+          rsync -a --exclude=.git --exclude=.github --exclude=_next/ site/ pages/
+          cd pages
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Deploy ranahamza16/Portfolio@${GITHUB_SHA}"
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Wait for the live homepage to match this build
+        run: |
+          for attempt in {1..60}; do
+            if curl -fsSL --max-time 10 "https://ranahamza16.github.io/?release=${GITHUB_SHA}&attempt=${attempt}" -o live.html && cmp -s site/index.html live.html; then
+              echo "Verified https://ranahamza16.github.io/ at ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages did not serve the expected homepage within the verification window."
+          exit 1
