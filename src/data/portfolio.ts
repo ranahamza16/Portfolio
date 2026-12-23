@@ -183,3 +183,48 @@ export const hero = {
     { label: "Dubai", zone: "Asia/Dubai" },
   ],
 };
+
+export const work = {
+  eyebrow: "02 / SELECTED WORK",
+  heading: "Selected work",
+  thesis: "Projects in lead research and educational data pipelines.",
+  featured: "Featured",
+  openLeadMap: "Open LeadMap case study",
+  openEduIG: "Open EduIG-Pipeline case study",
+  closeCaseStudy: "Close case study",
+  imageFallback: "Project preview unavailable",
+  leadMapAlt: "City street map with several location pins, representing LeadMap.",
+  eduigAlt: "Illustration of an Instagram logo with a padlock, representing the EduIG-Pipeline project.",
+  stackLabel: "technology stack",
+  leadMapPath: "~/leadmap/lead-research.sh",
+  leadMapCommand: "$ python lead-research.sh",
+  illustrativeWorkflow: "Illustrative workflow",
+  terminalLabel: "LeadMap illustrative terminal workflow",
+  workflowEmpty: "No workflow steps are available.",
+  workflowSteps: [
+    { id: "background-tasks", tool: "background_task", running: "Background task queue", done: "Background task queue", detail: "Asynchronous Celery queues" },
+    { id: "places-lookup", tool: "places_lookup", running: "Google Places lookup", done: "Google Places lookup", detail: "Google Places API" },
+    { id: "configurable-scoring", tool: "scoring", running: "Configurable scoring", done: "Configurable scoring", detail: "Configurable scoring" },
+  ],
+  eduigStages: [
+    { title: "Collection", detail: "Collects data from public educational Instagram accounts." },
+    { title: "Processing", detail: "Processes collected data for visualization." },
+    { title: "Visualization", detail: "Presents data in a responsive analytics frontend." },
+  ],
+  archive: {
+    heading: "Throw Deck",
+    label: "Project archive",
+    previous: "Previous project",
+    next: "Next project",
+    position: "of",
+    stack: "Stack",
+    empty: "No archived projects.",
+  },
+  states: {
+    loadingImage: "Loading project preview",
+    close: "Close",
+    workflowError: "This illustrative step could not be shown.",
+    workflowLoading: "Illustrative step in progress",
+    workflowErrorLabel: "Illustrative step unavailable",
+  },
+};

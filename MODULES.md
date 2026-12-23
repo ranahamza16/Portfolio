@@ -52,12 +52,17 @@ For M2–M8 test each new section on desktop and at 390px, dark and light, keybo
 
 ## M4 · 02 Selected work, dialogs and Throw Deck
 
-- [ ] M4 complete
+- [x] M4 complete
 - **Accepted M3 visual deviation** · The hero’s Dithering shader renders as a masked lower band, leaving the text and project facts clear while preserving the animated backdrop.
 - **M4 asset prep** · Re-encoded public/leadmap.jpg as a 1536 × 1024 progressive JPEG at q80 with metadata removed. Size 13,821,446 → 378,809 bytes (97.3% smaller). SHA-256 d2d436082a40ddfd26ec150e56bc83abbf83b0731f2d438a893617ef9e956489 → 39d825be7af8814060f0cade6a2166b8cd569e8d9c241c8da1db8ae5a194f757. JPEG SOF2 verified and no APP metadata segments. public/eduig.jfif is 5,752 bytes, unchanged, so no optimization needed.
+- **M4 registry** · Motion Primitives morphing-dialog and text-scramble, Magic UI terminal and border-beam, Kokonut card-stack and MCP-resolved AI Tool Calls verified and adapted; exact payload URLs, props, dependencies and changes are recorded in ARCHITECTURE.md. No application dependency changes.
 - **Create** · `src/components/sections/work-section.tsx`, `src/components/ui/morphing-dialog.tsx`, `src/components/ui/text-scramble.tsx`, `src/components/ui/terminal.tsx`, `src/components/ui/border-beam.tsx`, `src/components/kokonutui/ai-tool-calls.tsx`, `src/components/kokonutui/card-stack.tsx`.
+- **Modify** · `src/app/page.tsx`, `src/data/portfolio.ts`, `ARCHITECTURE.md`, `MODULES.md`.
 - **Acceptance** · LeadMap and EduIG-Pipeline open separate accessible case studies. Label LeadMap workflow illustrative. No project links until verified, no empty archive. Reserve the trace integration for M6.
 - **Verify** · G1–G4. Check Explore Work destination, image failure, dismissal, focus restoration, touch scramble suppression and deck swipe, arrows and endpoints with fixture data. Confirm no placeholder links in export.
+- **Result** · G1 design lint: 0 errors and 0 warnings (one informational note). G2 `pnpm typecheck && pnpm lint`: passed. G3 found no redundant legacy dependency additions; analyzer repeated nine inherited transitive duplicate-version warnings, with no package or lockfile changes. The requested Turbopack builds were attempted but this environment denied worker process creation (`binding to a port - Operation not permitted`); `pnpm exec next build --webpack` and `GITHUB_PAGES=true pnpm exec next build --webpack` both passed, including the static Pages export.
+- **Browser evidence** · The exported root was checked at 1440, 1024, 1023 and 390px; work cards reflowed without document overflow, and light/dark plus orchid theme controls worked. Both case studies rendered their own verified copy, the LeadMap result retained “test users,” and the modal locked background scroll, focused Close on open, and returned focus after Escape and Close. The updated full-screen backdrop handler covers the viewport. At 390px the dialog retained 16px side gutters and scrollable content. The unmounted archive stayed absent; TSX scans found no raw hex colors or prohibited imports, and the export has no `href="#"`.
+- **State checks** · The loading and `onError` image fallback, coarse-pointer and reduced-motion scramble guards, reduced-motion modal/beam paths, and empty/pending/error tool-call branches were reviewed in source. An isolated deck fixture passed swipe, arrow-key and disabled-endpoint checks.
 
 ## M5 · 03 Services hairline matrix
 
