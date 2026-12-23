@@ -53,7 +53,7 @@ export function CardStack({ cards = [], label, previousLabel, nextLabel, positio
   }
 
   function pointerDown(event: PointerEvent<HTMLElement>) {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || (event.target instanceof Element && event.target.closest("button"))) return;
     pointerStart.current = event.clientX;
     event.currentTarget.setPointerCapture(event.pointerId);
   }
