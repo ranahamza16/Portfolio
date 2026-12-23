@@ -1,0 +1,154 @@
+type Link = `https://${string}`;
+type Asset = `/${string}`;
+type Study = { qualification: string; school: string; dates: string };
+type Affiliation = { organization: string; role: string; dates: string; contribution: string };
+type Project = {
+  name: string;
+  image: Asset;
+  summary: string;
+  stack: readonly string[];
+  demo: Link | null;
+  repository: Link | null;
+  reportedResult?: string;
+};
+type Service = {
+  name: string;
+  scope: string;
+  pricing: string;
+  sla: string;
+};
+type Evidence<T> = T & { source: Link };
+
+export type Portfolio = {
+  identity: {
+    name: string;
+    bio: string;
+    location: string;
+    timezone: string;
+    portrait: Asset;
+    resume: Asset;
+    semester: number | null;
+    available: boolean | null;
+  };
+  contact: { email: string; phone: string; github: Link; linkedin: Link };
+  education: readonly Study[];
+  coursework: readonly string[];
+  skills: Readonly<Record<string, readonly string[]>>;
+  campus: string;
+  affiliations: readonly Affiliation[];
+  projects: readonly Project[];
+  archive: readonly Project[];
+  services: readonly Service[];
+  process: readonly string[];
+  faq: readonly { question: string; answer: string }[];
+  employment: readonly Evidence<{ employer: string; role: string; dates: string }>[];
+  certifications: readonly Evidence<{ name: string; issuer: string }>[];
+  testimonials: readonly Evidence<{ author: string; quote: string }>[];
+  activity: readonly Evidence<{ date: string; count: number }>[];
+  chartRows: readonly Evidence<{ label: string; value: number; unit: string }>[];
+};
+
+const pending = { scope: "[TODO]", pricing: "[TODO]", sla: "[TODO]" };
+
+export const portfolio: Portfolio = {
+  identity: {
+    name: "Hamza Rana",
+    bio: "I build full-stack applications with FastAPI and React. My interests include IT infrastructure, AI infrastructure and 3D reconstruction for digital heritage preservation.",
+    location: "Multan, Pakistan",
+    timezone: "Asia/Karachi",
+    portrait: "/profile.jpeg",
+    resume: "/resume.pdf",
+    // The source lists semester 5 and availability for hire. Reconfirm before publishing.
+    semester: null,
+    available: null,
+  },
+  contact: {
+    email: "ranahamxa098@gmail.com",
+    phone: "+92 329-7846113",
+    github: "https://github.com/ranahamza16",
+    linkedin: "https://linkedin.com/in/hamza-rana16",
+  },
+  education: [
+    { qualification: "BS Computer Science", school: "FAST NUCES, Peshawar Campus", dates: "2024–2028 (expected)" },
+    { qualification: "Intermediate Certificate in Science (I.C.S)", school: "Nishat College of Science, Multan", dates: "September 2022–September 2024" },
+    { qualification: "Matriculation", school: "Nishat Boys High School, Multan", dates: "2014–2022" },
+  ],
+  coursework: ["Data Structures", "Database Systems", "Software Engineering", "Computer Networks"],
+  skills: {
+    proficient: ["Python", "Java", "C++", "JavaScript", "HTML/CSS"],
+    tools: ["FastAPI", "React", "Git", "PostgreSQL", "Redis", "REST APIs", "Linux", "Windows OS"],
+    basic: ["AWS"],
+    learning: ["Docker"],
+  },
+  campus: "FAST NUCES",
+  affiliations: [
+    { organization: "AWS Cloud Club", role: "Co-Lead", dates: "September 2025–June 2026", contribution: "Organized cloud computing workshops and training." },
+    { organization: "MLSA Society", role: "General Member", dates: "September 2025–June 2026", contribution: "Contributed to the MEDIA Team." },
+    { organization: "NUTECH", role: "Volunteer", dates: "November 2024", contribution: "Received a Certificate of Participation." },
+  ],
+  projects: [
+    {
+      name: "LeadMap",
+      image: "/leadmap.jpg",
+      summary: "LeadMap handles lead research with asynchronous Celery queues, Google Places lookups and configurable scoring.",
+      stack: ["Python", "FastAPI", "Celery", "Google Places API", "React", "PostgreSQL"],
+      reportedResult: "The original portfolio reports an 80% reduction in manual lead research time for test users.",
+      demo: null,
+      repository: null,
+    },
+    {
+      name: "EduIG-Pipeline",
+      image: "/eduig.jfif",
+      summary: "Collects and processes data from public educational Instagram accounts for visualization in a responsive analytics frontend.",
+      stack: ["Python", "Web scraping"],
+      demo: null,
+      repository: null,
+    },
+  ],
+  services: [
+    { name: "Full-Stack Web Development", ...pending },
+    { name: "Backend APIs & Task Queues", ...pending },
+    { name: "Data Collection & Visualization", ...pending },
+    { name: "IT Infrastructure", ...pending },
+  ],
+  process: ["Architecture & Spec", "Rapid Prototype", "Production Hardening", "Handoff & Telemetry"],
+  archive: [],
+  employment: [],
+  certifications: [],
+  testimonials: [],
+  activity: [],
+  chartRows: [],
+  faq: [],
+};
+
+// Shell copy is independent of the personal record and its verification guards.
+export const shell = {
+  brand: ".hamza dev",
+  skip: "Skip to content",
+  navigation: "Primary navigation",
+  sections: ["Hero", "Work", "Services", "Systems", "Process", "Profile", "Contact"]
+    .map((label, index) => ({
+      label,
+      id: label.toLowerCase(),
+      number: String(index + 1).padStart(2, "0"),
+    })),
+  markers: { 1: ">_", 2: "::", 15: "λ", 20: "npm", 28: "git", 168: "EOF" } as Record<number, string>,
+  menu: "Command menu",
+  shortcut: "⌘K",
+  close: "Close command menu",
+  search: "Search sections and actions…",
+  empty: "No results found.",
+  clear: "Clear search",
+  jumps: "Sections",
+  actions: "Quick actions",
+  links: "Links",
+  cv: "Download CV ↓",
+  copy: "Copy email address",
+  copying: "Copying…",
+  copied: "Email address copied",
+  failed: "Copy failed. Select the address or try again.",
+  theme: "Toggle Light/Dark theme",
+  accent: "Toggle Orchid accent",
+  github: "GitHub @" + portfolio.contact.github.split("/").pop(),
+  linkedin: "LinkedIn",
+};

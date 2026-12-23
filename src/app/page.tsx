@@ -1,0 +1,17 @@
+import { shell } from "@/data/portfolio";
+
+export default function Home() {
+  return (
+    <main id="main" tabIndex={-1} className="scroll-mt-20">
+      {/* Temporary jump targets only. Replace individually as M3–M8 land. */}
+      {shell.sections.map(({ id, number, label }) => (
+        <section key={id} id={id} tabIndex={-1} aria-label={label}
+          className="min-h-[calc(100svh-64px)] scroll-mt-16 border-b border-hairline px-4 py-16 md:px-6 lg:scroll-mt-[72px] lg:py-28">
+          <div className="mx-auto max-w-[1200px] font-mono text-label-md uppercase text-muted-strong">
+            {number} / {label}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
