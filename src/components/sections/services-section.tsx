@@ -7,9 +7,9 @@ const serviceIcons = [Code, BracketsCurly, ChartLineUp, HardDrives] as const;
 export function ServicesSection() {
   return (
     <section
-      id="services"
+      id="services" tabIndex={-1}
       aria-labelledby="services-title"
-      className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28 lg:pl-16"
+      className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28"
     >
       <div className="mx-auto max-w-[1200px]">
         <header className="grid grid-cols-1 md:grid-cols-12">

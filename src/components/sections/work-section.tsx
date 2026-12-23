@@ -122,7 +122,7 @@ export function WorkSection() {
 
   return (
     <section id="work" tabIndex={-1} aria-labelledby="work-title"
-      className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28 lg:pl-16">
+      className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 gap-y-2 md:grid-cols-12">
           <p className="font-mono text-label-md text-muted-strong md:col-span-12">{work.eyebrow}</p>
