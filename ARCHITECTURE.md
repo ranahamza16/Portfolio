@@ -94,6 +94,19 @@ These are candidates from the brief. Record actual resolution and check each ite
 - [ ] Inspect SmoothUI button-copy only. Reject any GSAP dependency, including transitive ones.
 - [ ] Inspect every generated file and lockfile diff. Validate licenses, React 19 props, local paths, keyboard semantics and Tailwind v4 tokens. Strip hardcoded colors and gradients. Require zero `@bklitui/ui/charts` imports. Report unresolved items before substitution.
 
+### M3 registry resolutions
+
+All four JSON endpoints returned HTTP 200 with the expected item names. shadcn 3.0 installed the verified payloads in staging. Only the adapted TSX files under `src/components/ui/` entered the application. The registry install did not change M1 CSS or dependencies.
+
+| Registry item | Verified source | Local adaptation |
+|---|---|---|
+| `@magicui/dot-pattern` | [dot-pattern.json](https://magicui.design/r/dot-pattern.json) | `dot-pattern.tsx` tiles a static SVG on the server without random animation or client measurement. |
+| `@magicui/blur-fade` | [blur-fade.json](https://magicui.design/r/blur-fade.json) | `blur-fade.tsx` uses motion/react-m and keeps first paint readable. |
+| Motion Primitives sliding-number | [sliding-number.json](https://motion-primitives.com/c/sliding-number.json) | `sliding-number.tsx` uses tabular digits and percentage translation in place of react-use-measure. |
+| `@unlumen-ui/progressive-blur` | [progressive-blur.json](https://ui.unlumen.com/r/progressive-blur.json) | The [shadcn directory](https://ui.shadcn.com/r/registries.json) calls the registry `@unlumen-ui`. The configured `@unlumen` alias resolves this slug to the same URL. `progressive-blur.tsx` masks only overflowing edges using semantic tokens. |
+
+The M3 motion preference hook subscribes to changes using the same media query as M1. The installed Motion 12 hook alone snapshots the initial setting. Only explicit user choices update `hamza.pause`.
+
 ## Runtime boundaries
 
 **Theme and type.** Load only Inter Tight, Inter and JetBrains Mono via `next/font/google`. Never commit or subset Fontshare. Match DESIGN.md for all tokens and contrast, including --muted-strong on cards. No raw hex or arbitrary color brackets in TSX. Use @phosphor-icons/react for clients and @phosphor-icons/react/ssr on servers. Hide decorative icons and label controls. No lucide-react in custom code.

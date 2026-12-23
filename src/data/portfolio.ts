@@ -152,3 +152,34 @@ export const shell = {
   github: "GitHub @" + portfolio.contact.github.split("/").pop(),
   linkedin: "LinkedIn",
 };
+
+export const hero = {
+  eyebrow: "01 / HERO",
+  lead: "I build full-stack web applications with FastAPI and React. I’m also exploring 3D reconstruction to preserve cultural heritage.",
+  available: "Available for hire",
+  facts: [
+    { label: "FastAPI", detail: "Backend APIs" },
+    { label: "React", detail: "Frontend development" },
+    { label: "IT infrastructure", detail: "Linux and Windows" },
+    { label: "3D reconstruction", detail: "Digital heritage" },
+  ],
+  work: { label: "Explore Work", href: "#work" },
+  cv: shell.cv,
+  pause: "Pause background",
+  resume: "Resume background",
+  reduced: "Background paused by your motion settings.",
+  fallback: "Background unavailable. Showing static dots.",
+  retry: "Retry",
+  retryName: "Retry background",
+  clockLabel: "Local times by city",
+  placeholder: "--:--:--",
+  utc: "UTC",
+  zones: [
+    { label: "Multan", zone: portfolio.identity.timezone },
+    { label: "Your time", zone: null },
+    { label: "San Francisco", zone: "America/Los_Angeles" },
+    { label: "New York", zone: "America/New_York" },
+    { label: "London", zone: "Europe/London" },
+    { label: "Dubai", zone: "Asia/Dubai" },
+  ],
+};

@@ -43,7 +43,9 @@ For M2–M8 test each new section on desktop and at 390px, dark and light, keybo
 
 ## M3 · 01 Pauseable shader hero and timezone sync
 
-- [ ] M3 complete
+- [x] M3 complete
+- **Result** · Design lint returned 0 errors and 0 warnings. Strict typecheck, ESLint, TSX color/import scans, preview and Pages builds passed. The e18e source analysis repeated the nine inherited transitive version warnings without new findings or overrides. The lockfile and existing portfolio records are unchanged. Registry resolutions are in ARCHITECTURE.md.
+- **Browser evidence** · Headless Brave on the local export at 1440, 1024, 1023 and 390px passed theme and orchid changes, keyboard focus, pause persistence, motion preference changes, anchor offsets, résumé download and overflow checks. Mobile touch, disabled-link fixtures, blocked storage, WebGL2 absence, failed initialization, context loss and retry passed. The shader reported 0 at frame 4200 when frozen and 0.18 on resume. January/July offsets and invalid-zone UTC fallback matched fixtures. The development remount cleared its first clock interval and left one active. No browser console errors. Availability stays hidden and 02–07 remain temporary targets.
 - **Create** · `src/components/sections/hero-section.tsx`, `src/components/ui/dot-pattern.tsx`, `src/components/ui/blur-fade.tsx`, `src/components/ui/sliding-number.tsx`, `src/components/ui/progressive-blur.tsx`.
 - **Acceptance** · One H1, four facts, guarded status and CTAs, six native Intl.DateTimeFormat clocks. WebGL2 guard with @magicui/dot-pattern fallback. Persist explicit pause in localStorage independently of OS settings.
 - **Verify** · G1–G4. Test reload, blocked storage, missing WebGL2, context loss, `speed={0}` at `frame={4200}`, resume at 0.18, UTC fallback, timezone offsets, timer cleanup and résumé download.
