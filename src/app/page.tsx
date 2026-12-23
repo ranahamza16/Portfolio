@@ -1,3 +1,4 @@
+import { SystemsSection } from "@/components/sections/systems-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { WorkSection } from "@/components/sections/work-section";
@@ -12,6 +13,8 @@ export default function Home() {
         <WorkSection key={id} />
       ) : id === "services" ? (
         <ServicesSection key={id} />
+      ) : id === "systems" ? (
+        <SystemsSection key={id} />
       ) : (
         <section key={id} id={id} tabIndex={-1} aria-label={label}
           className="min-h-[calc(100svh-64px)] scroll-mt-16 border-b border-hairline px-4 py-16 md:px-6 lg:scroll-mt-[72px] lg:py-28">

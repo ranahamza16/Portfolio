@@ -130,6 +130,19 @@ Every local M4 component was audited for direct `framer-motion`, `lucide-react`,
 
 `src/components/sections/services-section.tsx` is a static Server Component. It uses SSR Phosphor duotone icons, the four data-owned proposed capabilities and skill tags, and a shared 1px grid seam. The cells contain no controls, destinations, hover affordance or client dependency. Commercial `[TODO]` values are kept in `src/data/portfolio.ts` outside the rendered service records.
 
+### M6 sources and rendering
+
+All four public sources resolved. The diagram projects are authoring tools. Their interaction and drawing conventions are implemented locally in React with original SVG geometry.
+
+| Source | Audit and adaptation |
+|---|---|
+| [SeeCode](https://github.com/Aryanutkarsh/seecode) · [MIT](https://github.com/Aryanutkarsh/seecode/blob/HEAD/LICENSE) | The ordered LeadMap steps drive a hover trace, numbered route and detail panel. Section and dialog use separate ID prefixes. |
+| [Anatomy](https://github.com/wheresryan22/anatomy) · [MIT](https://github.com/wheresryan22/anatomy/blob/HEAD/LICENSE) | EduIG uses a server-rendered four-tone isometric stack. One client rig receives it as children and matches layer IDs with stage buttons. Both routes share selection logic. |
+| [@bklit/bar-chart](https://ui.bklit.com/r/bar-chart.json) · [MIT](https://github.com/bklit/bklit-ui/blob/main/LICENSE) | Declares motion plus registry chart-context, chart-animation, grid, chart-tooltip, patterns, chart-parent-size and gradients. Retained single-series band layout and a zero baseline. |
+| [@bklit/sparkline](https://ui.bklit.com/r/sparkline.json) · [MIT](https://github.com/bklit/bklit-ui/blob/main/LICENSE) | Declares d3-shape and motion plus registry chart-context and chart-animation. Retained ordered points, linear scaling and a line path. |
+
+Both registry JSON requests returned HTTP 200 in disposable staging. The React 19 adaptations use tokenized inline SVG and typed rows. They omit the upstream animation, tooltip, D3 and lazy-child introspection code. No dependencies were added. Each series assumes comparable units. The server omits the figure when rows are empty. Otherwise each panel observes a 240px viewport margin, reserves 192px and retains its server-rendered table. A failed import reveals the table. Retry requests the module directly to bypass the cached lazy result.
+
 ## Runtime boundaries
 
 **Theme and type.** Load only Inter Tight, Inter and JetBrains Mono via `next/font/google`. Never commit or subset Fontshare. Match DESIGN.md for all tokens and contrast, including --muted-strong on cards. No raw hex or arbitrary color brackets in TSX. Use @phosphor-icons/react for clients and @phosphor-icons/react/ssr on servers. Hide decorative icons and label controls. No lucide-react in custom code.

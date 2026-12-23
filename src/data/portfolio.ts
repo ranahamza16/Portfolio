@@ -256,3 +256,33 @@ export const work = {
     workflowErrorLabel: "Illustrative step unavailable",
   },
 };
+
+export const systems = {
+  eyebrow: "04 / SYSTEMS & RESEARCH",
+  heading: "Systems & architecture",
+  abstract: "LeadMap queues research tasks and scores the results. EduIG-Pipeline turns public account data into visualizations. Follow each step to see how the data moves.",
+  inspect: "Select a step to inspect it. Enter pins it. Escape clears it.",
+  pinned: "Pinned",
+  lead: {
+    title: portfolio.projects[0].name,
+    steps: [
+      { id: "api", title: "FastAPI", detail: "The API receives a lead research request." },
+      { id: "tasks", title: "Celery tasks", detail: "Celery queues the research work for background processing." },
+      { id: "places", title: "Google Places lookup", detail: "The lookup retrieves place information for the search." },
+      { id: "score", title: "Configurable scoring", detail: "Scoring rules determine how the leads rank." },
+    ],
+  },
+  edu: {
+    title: portfolio.projects[1].name,
+    steps: work.eduigStages.map(stage => ({ ...stage, id: stage.title.toLowerCase() })),
+  },
+  figure: {
+    title: "Fig. 1",
+    bar: "Values by label",
+    spark: "Values in sequence",
+    columns: ["Label", "Value", "Unit"],
+    loading: "Loading chart",
+    failed: "Chart unavailable. The data is shown below.",
+    retry: "Retry chart",
+  },
+};

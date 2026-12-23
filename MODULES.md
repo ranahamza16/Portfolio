@@ -93,10 +93,15 @@ For M2–M8 test each new section on desktop and at 390px, dark and light, keybo
 
 ## M6 · 04 Systems, diagrams and Fig. 1
 
-- [ ] M6 complete
+- [x] M6 complete
 - **Create** · `src/components/sections/systems-section.tsx`, `src/components/diagrams/leadmap-flow.tsx`, `src/components/diagrams/eduig-flow.tsx`, `src/components/diagrams/eduig-rig.tsx`, `src/components/charts/figure.tsx`, `src/components/charts/bar-chart.tsx`, `src/components/charts/sparkline.tsx`. **Edit** `src/components/sections/work-section.tsx` to share the trace.
 - **Acceptance** · SeeCode LeadMap trace in both locations with unique IDs. Anatomy EduIG-Pipeline server SVG passed to a single client wrapper. Verified data only for @bklit/bar-chart and @bklit/sparkline. Client next/dynamic with ssr false, hairline skeleton and sibling sr-only table per chart.
 - **Verify** · G1–G4. Test hover, focus, tap, text routes, no chart requests before viewport proximity, empty data, chunk failure and retry. Compare captions, units and rows with charts. Verify zero private chart imports.
+
+- **Frame** · Prep commit `1851e6b` removed the extra rail inset and restored Services anchor focus. Header, hero, work and services shared left edges of 64/64/140px at 1024/1280/1440px respectively.
+- **Gates** · Design lint returned 0 errors and 0 warnings. Typecheck and ESLint passed. TSX scans found no hex, arbitrary colors, banned imports or private chart imports. e18e analyze exited 1 with the same nine inherited duplicate advisories as M5. No package or lockfile changes. Normal Turbopack could not bind the CSS worker port in the sandbox. `GITHUB_PAGES=true pnpm exec next build --webpack` prerendered the root and not-found routes successfully.
+- **Export** · Chromium at 1440/1024/1023/390px in dark, light and orchid passed all 12 runs with aligned frames, no horizontal overflow, no console or hydration errors and no requests for either chart chunk. Empty chartRows omitted Fig. 1. Both ordered routes and details were readable with JavaScript disabled. Hover, focus, Tab, Enter pin, Escape clear and touch on lists and SVG worked with instant selection including reduced motion. With LeadMap open, IDs stayed unique, scroll locked, focus wrapped both ways and returned to the trigger. Normal motion measured 320/150ms enter/exit.
+- **Isolated chart fixture** · A disposable webpack preview outside the repository rendered an empty case and two synthetic rows. Only the populated figure appeared. Both immediate sibling tables were present in server HTML. Captions, scoped headers, units and values matched the SVGs. Zero chart requests preceded viewport approach, then two chunks loaded. Blocking both revealed both tables and retry controls. Restoring network and retrying restored both charts and sr-only tables. Source audit in ARCHITECTURE.md.
 
 ## M7 · 05 Process and 06 Profile, affiliations and FAQ
 

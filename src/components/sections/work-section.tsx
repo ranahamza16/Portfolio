@@ -1,5 +1,6 @@
 "use client";
 
+import { LeadMapFlow } from "@/components/diagrams/leadmap-flow";
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
@@ -53,6 +54,7 @@ function CaseStudyBody({ projectName, reportedResult }: { projectName: string; r
           <AIToolCalls label={work.terminalLabel} calls={calls} emptyLabel={work.workflowEmpty}
             pendingLabel={work.states.workflowLoading} errorLabel={work.states.workflowErrorLabel} className="mt-5" />
         </section>
+        <div className="lg:col-span-2"><LeadMapFlow instance="dialog" /></div>
       </div>
     );
   }
