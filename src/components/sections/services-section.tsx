@@ -26,9 +26,9 @@ export function ServicesSection() {
             const Icon = serviceIcons[index];
             if (!Icon) return null;
             return (
-              <BentoGridItem key={service.name} aria-label={service.accessibleName}>
+              <BentoGridItem key={service.name} className="text-ink first:bg-sky nth-2:bg-mint nth-3:bg-lavender last:bg-peach" aria-label={service.accessibleName}>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-label-md text-muted-strong orchid:text-accent">
+                  <span className="font-mono text-label-md text-ink">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <Icon aria-hidden="true" size={24} weight="duotone" className="shrink-0 text-fg-soft" />
@@ -37,7 +37,7 @@ export function ServicesSection() {
                 <p className="mt-2 text-body-md text-muted-strong">{service.description}</p>
                 <ul aria-label={servicesCopy.skillsLabel} className="mt-4 flex flex-wrap gap-2">
                   {service.skills.map(skill => (
-                    <li key={skill} className="border border-hairline px-2 py-1 font-mono text-label-md text-muted-strong">
+                    <li key={skill} className="border border-ink bg-accent px-2 py-1 font-mono text-label-md text-accent-ink">
                       {skill}
                     </li>
                   ))}

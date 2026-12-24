@@ -54,8 +54,8 @@ function ScrollDriver() {
 }
 
 export function AppProviders({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [accent, updateAccent] = useState<Accent>("orchid");
+  const [theme, setTheme] = useState<Theme>("light");
+  const [accent, updateAccent] = useState<Accent>("default");
 
   useEffect(() => {
     const timer = window.setTimeout(() => {

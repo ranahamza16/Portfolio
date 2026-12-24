@@ -21,11 +21,11 @@ export function Disclosure({ index, question, answer }: {
             setInstant(matchMedia("(prefers-reduced-motion: reduce)").matches);
             setOpen(value => !value);
           }}
-          className="flex min-h-14 w-full items-center gap-4 py-6 text-left hover:underline active:opacity-80">
+          className="flex min-h-14 w-full items-center gap-4 py-6 text-left hover:underline active:decoration-double active:underline">
           <span className="font-mono text-label-md text-muted-strong">{String(index + 1).padStart(2, "0")}</span>
           {question}
           <PlusIcon size={24} aria-hidden="true"
-            className={`ml-auto shrink-0 transition-transform duration-180 motion-reduce:transition-none [@media(scripting:none)]:hidden ${open ? "rotate-45 text-accent" : ""}`} />
+            className={`ml-auto shrink-0 transition-transform duration-180 motion-reduce:transition-none [@media(scripting:none)]:hidden ${open ? "rotate-45 text-accent-text" : ""}`} />
         </button>
       </h3>
       <m.div id={id} initial={false} aria-hidden={!open} className="overflow-hidden"

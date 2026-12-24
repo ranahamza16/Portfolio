@@ -47,7 +47,7 @@ export function AnimatedBackground({ children, activeId }: {
   return (
     <div ref={track} className="relative flex gap-1">
       <m.span aria-hidden="true" style={{ x, width }}
-        className="pointer-events-none absolute inset-y-1 left-0 rounded-sm bg-surface" />
+        className="pointer-events-none absolute inset-y-1 left-0 rounded-sm bg-bg" />
       {Children.map(children, child => cloneElement(child, {
         className: `relative inline-flex ${child.props.className ?? ""}`,
       }))}

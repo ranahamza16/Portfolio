@@ -1,6 +1,5 @@
 "use client";
 
-import { usePreferences } from "@/components/providers/app-providers";
 import { useSyncExternalStore } from "react";
 import * as m from "motion/react-m";
 
@@ -17,8 +16,6 @@ function reducedMotion() {
 }
 
 export function BorderBeam({ active }: { active: boolean }) {
-  const { accent } = usePreferences();
-  const orchid = accent === "orchid";
   const reduced = useSyncExternalStore(subscribe, reducedMotion, () => true);
   if (reduced) return null;
 
@@ -31,16 +28,16 @@ export function BorderBeam({ active }: { active: boolean }) {
         height="99%"
         rx="8"
         fill="none"
-        stroke={orchid ? "var(--accent)" : "var(--hairline-strong)"}
+        stroke="var(--accent-mark)"
         strokeWidth="1"
         pathLength="100"
         strokeDasharray="18 82"
         initial={false}
         animate={{
           strokeDashoffset: active ? -100 : 0,
-          opacity: active ? (orchid ? [0, 1, 1, 0] : [0, 0.8, 0]) : 0,
+          opacity: active ? [0, 1, 1, 0] : 0,
         }}
-        transition={active ? { duration: 1.1, ease: "linear", times: orchid ? [0, 0.01, 0.99, 1] : undefined } : { duration: 0 }}
+        transition={active ? { duration: 1.1, ease: "linear", times: [0, 0.01, 0.99, 1] } : { duration: 0 }}
       />
     </svg>
   );

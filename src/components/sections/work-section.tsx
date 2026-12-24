@@ -82,13 +82,13 @@ function ProjectCard({ project, index, alt, triggerLabel }: {
       <ProjectMedia src={project.image} alt={alt} name={project.name} />
       <div className="mt-5 flex items-center justify-between gap-3">
         <span className="font-mono text-label-md text-muted-strong">{String(index + 1).padStart(2, "0")}</span>
-        <span className="rounded-full border border-hairline-strong bg-bg px-3 py-1 font-mono text-label-md text-muted-strong orchid:text-accent">{work.featured}</span>
+        <span className="rounded-full border border-ink bg-accent px-3 py-1 font-mono text-label-md text-accent-ink">{work.featured}</span>
       </div>
       <h3 className="mt-3 font-display text-headline-md">{project.name}</h3>
       <p className="mt-3 text-body-sm text-muted-strong">{project.summary}</p>
       <ul aria-label={`${project.name} ${work.stackLabel}`} className="mt-4 flex flex-wrap gap-2">
         {project.stack.map(item => (
-          <li key={item} className="rounded-sm border border-hairline px-2 py-1 font-mono text-label-md text-muted-strong">
+          <li key={item} className="rounded-sm border border-transparent bg-accent-soft px-2 py-1 font-mono text-label-md text-ink nth-[4n+1]:bg-sky nth-[4n+2]:bg-mint nth-[4n+3]:bg-lavender nth-[4n]:bg-peach">
             <TextScramble>{item}</TextScramble>
           </li>
         ))}

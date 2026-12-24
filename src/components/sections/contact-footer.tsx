@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { ButtonCopy } from "@/components/ui/button-copy";
 import { contact, portfolio } from "@/data/portfolio";
 
-const link = "inline-flex min-h-11 min-w-11 items-center py-2 text-body-md text-muted-strong hover:text-fg hover:underline active:opacity-80";
+const link = "inline-flex min-h-11 min-w-11 items-center py-2 text-body-md text-muted-strong hover:underline active:decoration-double active:underline";
 
 export function ContactFooter() {
   return (
@@ -13,7 +13,7 @@ export function ContactFooter() {
         <p className="mt-4 text-body-md text-fg-soft">{contact.thesis}</p>
         <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
           <a href={contact.mail.href}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-fg px-4 font-mono text-label-lg text-bg hover:bg-fg-soft active:underline">
+            className="inline-flex min-h-11 items-center justify-center gap-2 relative rounded-sm after:pointer-events-none after:absolute after:inset-0 after:rounded-sm after:border after:border-fg bg-cta px-4 font-mono text-label-lg text-cta-text hover:bg-cta-text hover:text-cta active:underline">
             {contact.hello}<ArrowUpRightIcon aria-hidden="true" size={18} />
           </a>
           <ButtonCopy />

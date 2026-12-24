@@ -2,17 +2,34 @@
 @import "lenis/dist/lenis.css";
 @import "./tokens.css";
 
-@custom-variant orchid (:root[data-accent="orchid"] &);
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: var(--accent-text);
+  }
 
-:root[data-accent="orchid"] a:hover {
-  text-decoration-color: var(--accent);
+  :is(footer, #profile) a:not(.bg-cta):hover {
+    color: var(--accent-text);
+  }
 }
 
-:root[data-accent="orchid"] [role="tablist"] > div > span[aria-hidden] {
-  border-bottom: 1px solid var(--accent);
+:is([role="tablist"], header nav) > div > span[aria-hidden] {
+  border-bottom: 1px solid var(--accent-mark);
 }
 
 @theme inline {
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-mark: var(--accent-mark);
+  --color-cta: var(--cta);
+  --color-cta-text: var(--cta-text);
+  --color-focus: var(--focus);
+  --color-ink: var(--ink);
+  --color-sky: var(--sky);
+  --color-lavender: var(--lavender);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+  --color-clock-ink: var(--clock-ink);
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -102,7 +119,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--fg);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 }

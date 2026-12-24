@@ -28,7 +28,7 @@ function TerminalGutter() {
             {lines.map(n => (
               <div key={n} className="flex h-10 flex-col items-center justify-center">
                 {String(n).padStart(3, "0")}
-                {shell.markers[n] && <span className="text-muted-strong orchid:text-accent">{shell.markers[n]}</span>}
+                {shell.markers[n] && <span className="bg-accent text-accent-ink">{shell.markers[n]}</span>}
               </div>
             ))}
           </m.div>
@@ -85,7 +85,7 @@ export function SiteHeader() {
         {shell.skip}
       </a>
       <div className="mx-auto flex h-[55px] max-w-[1200px] items-center justify-between gap-1 lg:h-[63px]">
-        <a href="#hero" className="inline-flex min-h-11 items-center whitespace-nowrap font-display text-xl font-semibold tracking-tight hover:underline active:opacity-80 lg:text-2xl">
+        <a href="#hero" className="inline-flex min-h-11 items-center whitespace-nowrap font-display text-xl font-semibold tracking-tight hover:underline active:decoration-double active:underline lg:text-2xl">
           <span className="font-mono text-dot">{shell.brand[0]}</span>{shell.brand.slice(1)}
         </a>
         <nav aria-label={shell.navigation} className="hidden lg:block">
@@ -93,7 +93,7 @@ export function SiteHeader() {
             {shell.sections.slice(1).map(({ id, label }) => (
               <a key={id} data-id={id} href={`#${id}`}
                 aria-current={activeId === id ? "location" : undefined}
-                className="min-h-11 items-center rounded-sm px-2 font-mono text-label-md text-muted-strong hover:text-fg hover:underline active:underline orchid:aria-[current=location]:text-accent xl:px-3">
+                className="min-h-11 items-center rounded-sm px-2 font-mono text-label-md text-muted-strong hover:text-fg hover:underline active:underline aria-[current=location]:text-accent-text xl:px-3">
                 {label}
               </a>
             ))}

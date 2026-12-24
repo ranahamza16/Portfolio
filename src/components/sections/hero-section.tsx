@@ -13,7 +13,7 @@ import { hero, portfolio } from "@/data/portfolio";
 
 const preference = "(prefers-reduced-motion: reduce)";
 const pauseKey = "hamza.pause";
-const button = "inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm border px-5 py-3 font-mono text-label-lg tabular-nums active:underline motion-safe:transition-colors motion-safe:duration-180 aria-disabled:pointer-events-none aria-disabled:opacity-60";
+const button = "inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm border px-5 py-3 font-mono text-label-lg tabular-nums active:underline motion-safe:transition-colors motion-safe:duration-180 aria-disabled:pointer-events-none";
 
 function destination(href: string) {
   return href && href !== "#" ? { href } : { role: "link", "aria-disabled": true };
@@ -227,7 +227,7 @@ function Timezones({ reduced }: { reduced: boolean }) {
               <Dial time={time} />
               <div className="whitespace-nowrap">
                 <div className="mb-1 text-label-md text-muted-strong">{label}</div>
-                <time aria-label={time} dateTime={times[i]}>
+                <time className="bg-ink text-clock-ink" aria-label={time} dateTime={times[i]}>
                   <span aria-hidden="true"><SlidingNumber value={time} reduced={reduced} /></span>
                 </time>
               </div>
@@ -256,7 +256,7 @@ export function HeroSection() {
               style={{ fontSize: "clamp(2.5rem, 6vw, 4.25rem)" }}>{identity.name}</h1>
             <p className="mt-4 max-w-[50ch] text-body-lg text-fg-soft">{hero.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-2">
-              <a {...destination(hero.work.href)} className={button + " border-fg bg-fg text-bg hover:bg-fg-soft"}>
+              <a {...destination(hero.work.href)} className={button + " motion-safe:transition-none border-fg bg-cta text-cta-text hover:bg-cta-text hover:text-cta"}>
                 {hero.work.label}<ArrowDownRightIcon size={16} aria-hidden />
               </a>
               <a {...destination(identity.resume)} download className={button + " border-hairline-strong bg-bg hover:bg-surface"}>

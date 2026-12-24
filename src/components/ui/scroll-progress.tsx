@@ -25,7 +25,7 @@ export function ScrollProgress({
     <m.div aria-hidden="true"
       ref={ref}
       className={cn(
-        "pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-accent",
+        "pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-accent-mark",
         className
       )}
       style={{

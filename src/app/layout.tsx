@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" data-accent="orchid"
+    <html lang="en" data-theme="light" data-accent="default"
       className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <AppProviders>

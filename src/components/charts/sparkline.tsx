@@ -15,8 +15,8 @@ export default function Sparkline({ rows }: ChartProps) {
         className="fill-none stroke-chart-2" strokeWidth="2" />
       {rows.map(({ label, value, unit }, index) => (
         <g key={index} transform={`translate(${x(index)} 0)`}>
-          <title>{label} {value} {unit}</title>
-          <circle cy={y(value)} r="4" className="fill-chart-1" />
+          <title>{`${label} ${value} ${unit}`}</title>
+          <circle cy={y(value)} r="4" className={index === rows.length - 1 ? "fill-chart-5" : "fill-chart-1"} />
           <text y="178" textAnchor="middle" className="fill-chart-1 font-mono text-label-md">{label}</text>
         </g>
       ))}

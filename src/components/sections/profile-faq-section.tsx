@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { Disclosure } from "@/components/ui/disclosure";
 import { portfolio, profile, shell } from "@/data/portfolio";
 
-const linkStyle = "inline-flex min-h-11 items-center border-b border-hairline-strong font-mono text-label-md hover:underline active:opacity-80";
+const linkStyle = "inline-flex min-h-11 items-center border-b border-hairline-strong font-mono text-label-md hover:underline active:decoration-double active:underline";
 
 function Portrait() {
   const [failed, setFailed] = useState(false);

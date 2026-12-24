@@ -41,7 +41,7 @@ export function ButtonCopy() {
       <span className="cursor-text font-mono text-label-lg wrap-anywhere select-text">{contact.mail.label}</span>
       <m.button ref={button} type="button" onClick={copy} disabled={state === "pending"}
         aria-disabled={state === "copied"} aria-describedby={state === "retry" ? "copy-help" : undefined}
-        className="inline-flex min-h-11 min-w-44 items-center justify-center gap-2 rounded-sm border border-hairline-strong px-4 font-mono text-label-lg hover:bg-surface active:underline disabled:cursor-wait disabled:opacity-70 [@media(scripting:none)]:hidden">
+        className="inline-flex min-h-11 min-w-44 items-center justify-center gap-2 rounded-sm border border-hairline-strong px-4 font-mono text-label-lg hover:bg-surface active:underline disabled:cursor-wait disabled:text-muted-strong [@media(scripting:none)]:hidden">
         <CopyIcon aria-hidden="true" size={18} />
         {contact[state]}
       </m.button>

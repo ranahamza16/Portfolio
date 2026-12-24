@@ -41,7 +41,7 @@ export function ProcessSection() {
                     select(targets[event.key]);
                   }
                 }}
-                className="min-h-14 min-w-32 flex-1 scroll-mx-1 items-center justify-center gap-2 font-mono text-label-md text-muted-strong hover:underline focus-visible:-outline-offset-4 active:opacity-80 aria-selected:text-accent md:min-w-0">
+                className="min-h-14 min-w-32 flex-1 scroll-mx-1 items-center justify-center gap-2 font-mono text-label-md text-muted-strong hover:underline focus-visible:-outline-offset-4 active:decoration-double active:underline aria-selected:text-accent-text md:min-w-0">
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{label}
               </button>
             ))}

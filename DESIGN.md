@@ -1,40 +1,75 @@
 ---
 name: Hamza Rana — Swiss Terminal Portfolio
 colors:
-  primary: "#f5f5f5"
-  secondary: "#c4c4c4"
-  tertiary: "#f23a2f"
-  neutral: "#0a0a0a"
-  surface: "#1a1a1a"
-  on-surface: "#f5f5f5"
-  error: "#ef4444"
+  primary: "#f7dc43"
+  secondary: "#d2c5ef"
+  tertiary: "#e1261c"
+  neutral: "#f6f3ec"
+  surface: "#fffdf7"
+  on-surface: "#171813"
+  error: "#b0362c"
+  reference:
+    # https://agentcommunity.org/goalcup — Chromium, 2026-12-24
+    paper: "#f6f3ec"
+    surface: "#fffdf7"
+    soft: "#eceae2"
+    ink: "#171813"
+    muted: "#66685e"
+    line: "#d7d5cc"
+    line-strong: "#a9a79d"
+    yellow: "#f7dc43"
+    mint: "#d5e7d0"
+    lav: "#d2c5ef"
+    sky: "#cfe0ef"
+    peach: "#f6cdb4"
+    on-accent: "#171813"
+    on-accent-paper: "#f6f3ec"
+    good: "#4f7a43"
+    warn: "#a2670a"
+    bad: "#b0362c"
+    focus: "#8c78ca"
+    brand-dot: "#e1261c"
+    body: "#ffffff"
+    body-ink: "#111111"
+    research: "#fffefb"
+    rail: "#121210"
+    dark-paper: "#1b1d18"
+    dark-surface: "#22251e"
+    dark-soft: "#2a2d26"
+    dark-ink: "#f5f2e8"
+    dark-muted: "#b8bbaf"
+    dark-line: "#42453c"
+    dark-line-strong: "#6a6e62"
+    dark-good: "#8fbf82"
+    dark-warn: "#e2b04f"
+    dark-bad: "#ef8a7f"
   light:
-    bg: "#ffffff"
-    surface: "#f5f5f5"
-    fg: "#111111"
-    fg-soft: "#222222"
-    muted-strong: "#525252"
-    muted: "#737373"
-    hairline: "#e5e5e5"
-    hairline-strong: "#d4d4d4"
+    bg: "#f6f3ec"
+    surface: "#fffdf7"
+    fg: "#171813"
+    fg-soft: "#171813"
+    muted-strong: "#66685e"
+    muted: "#66685e"
+    hairline: "#d7d5cc"
+    hairline-strong: "#8f8d84"
     dot: "#e1261c"
     dot-strong: "#c41e15"
-    error: "#dc2626"
-    warn: "#d97706"
+    error: "#b0362c"
+    warn: "#9b630a"
     orchid-accent: "#a82496"
   dark:
-    bg: "#0a0a0a"
-    surface: "#1a1a1a"
-    fg: "#f5f5f5"
-    fg-soft: "#e5e5e5"
-    muted-strong: "#c4c4c4"
-    muted: "#7a7a7a"
-    hairline: "#2a2a2a"
-    hairline-strong: "#3a3a3a"
+    bg: "#1b1d18"
+    surface: "#22251e"
+    fg: "#f5f2e8"
+    fg-soft: "#f5f2e8"
+    muted-strong: "#b8bbaf"
+    muted: "#b8bbaf"
+    hairline: "#42453c"
+    hairline-strong: "#6b6f63"
     dot: "#f23a2f"
     dot-strong: "#ff4a3e"
-    error: "#ef4444"
-    warn: "#f59e0b"
+    error: "#ef8a7f"
+    warn: "#e2b04f"
     orchid-accent: "#db60ca"
   orchid:
     s50: "#fdf2fb"
@@ -130,16 +165,89 @@ motion:
     duration: "150ms"
     timingFunction: "cubic-bezier(0.4, 0, 1, 1)"
 components:
+  light-card-caption:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.muted-strong}"
+  dark-card-caption:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.muted-strong}"
+  # Reference swatches document the source, including unmodified comparison values.
+  reference-swatch-paper:
+    backgroundColor: "{colors.reference.paper}"
+  reference-swatch-surface:
+    backgroundColor: "{colors.reference.surface}"
+  reference-swatch-soft:
+    backgroundColor: "{colors.reference.soft}"
+  reference-swatch-ink:
+    backgroundColor: "{colors.reference.ink}"
+  reference-swatch-muted:
+    backgroundColor: "{colors.reference.muted}"
+  reference-swatch-line:
+    backgroundColor: "{colors.reference.line}"
+  reference-swatch-line-strong:
+    backgroundColor: "{colors.reference.line-strong}"
+  reference-swatch-yellow:
+    backgroundColor: "{colors.reference.yellow}"
+  reference-swatch-mint:
+    backgroundColor: "{colors.reference.mint}"
+  reference-swatch-lav:
+    backgroundColor: "{colors.reference.lav}"
+  reference-swatch-sky:
+    backgroundColor: "{colors.reference.sky}"
+  reference-swatch-peach:
+    backgroundColor: "{colors.reference.peach}"
+  reference-swatch-on-accent:
+    backgroundColor: "{colors.reference.on-accent}"
+  reference-swatch-on-accent-paper:
+    backgroundColor: "{colors.reference.on-accent-paper}"
+  reference-swatch-good:
+    backgroundColor: "{colors.reference.good}"
+  reference-swatch-warn:
+    backgroundColor: "{colors.reference.warn}"
+  reference-swatch-bad:
+    backgroundColor: "{colors.reference.bad}"
+  reference-swatch-focus:
+    backgroundColor: "{colors.reference.focus}"
+  reference-swatch-brand-dot:
+    backgroundColor: "{colors.reference.brand-dot}"
+  reference-swatch-body:
+    backgroundColor: "{colors.reference.body}"
+  reference-swatch-body-ink:
+    backgroundColor: "{colors.reference.body-ink}"
+  reference-swatch-research:
+    backgroundColor: "{colors.reference.research}"
+  reference-swatch-rail:
+    backgroundColor: "{colors.reference.rail}"
+  reference-swatch-dark-paper:
+    backgroundColor: "{colors.reference.dark-paper}"
+  reference-swatch-dark-surface:
+    backgroundColor: "{colors.reference.dark-surface}"
+  reference-swatch-dark-soft:
+    backgroundColor: "{colors.reference.dark-soft}"
+  reference-swatch-dark-ink:
+    backgroundColor: "{colors.reference.dark-ink}"
+  reference-swatch-dark-muted:
+    backgroundColor: "{colors.reference.dark-muted}"
+  reference-swatch-dark-line:
+    backgroundColor: "{colors.reference.dark-line}"
+  reference-swatch-dark-line-strong:
+    backgroundColor: "{colors.reference.dark-line-strong}"
+  reference-swatch-dark-good:
+    backgroundColor: "{colors.reference.dark-good}"
+  reference-swatch-dark-warn:
+    backgroundColor: "{colors.reference.dark-warn}"
+  reference-swatch-dark-bad:
+    backgroundColor: "{colors.reference.dark-bad}"
   button-primary:
-    backgroundColor: "{colors.dark.fg}"
-    textColor: "{colors.dark.bg}"
+    backgroundColor: "{colors.reference.yellow}"
+    textColor: "{colors.reference.ink}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.sm}"
     padding: "12px 20px"
     height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.dark.fg-soft}"
-    textColor: "{colors.dark.bg}"
+    backgroundColor: "{colors.reference.ink}"
+    textColor: "{colors.reference.yellow}"
   button-secondary:
     backgroundColor: "{colors.dark.bg}"
     textColor: "{colors.dark.fg}"
@@ -156,23 +264,23 @@ components:
     rounded: "{rounded.md}"
     padding: "24px"
   badge-status:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.muted-strong}"
+    backgroundColor: "{colors.reference.yellow}"
+    textColor: "{colors.reference.ink}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
     padding: "4px 12px"
   terminal-canvas:
     backgroundColor: "{colors.neutral}"
   light-button-primary:
-    backgroundColor: "{colors.light.fg}"
-    textColor: "{colors.light.bg}"
+    backgroundColor: "{colors.reference.ink}"
+    textColor: "{colors.reference.yellow}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.sm}"
     padding: "12px 20px"
     height: "44px"
   light-button-primary-hover:
-    backgroundColor: "{colors.light.fg-soft}"
-    textColor: "{colors.light.bg}"
+    backgroundColor: "{colors.reference.yellow}"
+    textColor: "{colors.reference.ink}"
   light-button-secondary:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.fg}"
@@ -189,8 +297,8 @@ components:
     rounded: "{rounded.md}"
     padding: "24px"
   light-badge-status:
-    backgroundColor: "{colors.light.surface}"
-    textColor: "{colors.light.muted-strong}"
+    backgroundColor: "{colors.reference.yellow}"
+    textColor: "{colors.reference.ink}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
     padding: "4px 12px"
@@ -263,19 +371,31 @@ components:
 
 ## Overview
 
-A Swiss-editorial terminal portfolio engineered for Hamza Rana (@ranahamza16), directly inspired by the stark, high-trust visual grammar of agentcommunity.org/goalcup and the Agent Community brand system. The aesthetic fuses dark-first IDE precision—numbered editorial sections (01–07), hairline structural grids, live timezone synchronization, monospace telemetry tickers, and interactive architecture diagrams—with unhurried typographic clarity. Every visual element earns its pixel budget: neutral grayscale surfaces carry structure and hierarchy, while a single invariant red signal dot marks live status, the brand period, and input carets. No generic SaaS purple gradients, no floating glass blobs, and no decorative noise.
+A Swiss-editorial terminal portfolio engineered for Hamza Rana (@ranahamza16), directly inspired by the stark, high-trust visual grammar of agentcommunity.org/goalcup and the Agent Community brand system. The aesthetic fuses light-first IDE precision—numbered editorial sections (01–07), hairline structural grids, live timezone synchronization, monospace telemetry tickers, and interactive architecture diagrams—with unhurried typographic clarity. Every visual element earns its pixel budget: warm paper and charcoal surfaces carry structure and hierarchy, while a single invariant red signal dot marks live status, the brand period, and input carets. No generic SaaS purple gradients, no floating glass blobs, and no decorative noise.
 
 ## Colors
 
-The system defaults to Dark Mode (colors.dark.*) with full Light Mode parity (colors.light.*) via semantic CSS custom properties in src/styles/tokens.css. Never write raw hex values or arbitrary Tailwind bracket colors (bg-[#...]) inside .tsx files.
-- Canvas & Surfaces (--bg, --surface): Near-black (#0a0a0a dark / #ffffff light) for the page canvas; subtle tonal step (#1a1a1a dark / #f5f5f5 light) for cards, terminal frames, and diagram panels.
-- Typography Hierarchy (--fg, --fg-soft, --muted-strong, --muted): Primary headlines and key metrics use --fg (#f5f5f5 dark / #111111 light, >18:1 contrast on canvas). Body copy uses --fg-soft (#e5e5e5 / #222222). Secondary copy and ALL card subtitles sitting on --surface MUST use --muted-strong (#c4c4c4 dark = 9.98:1; #525252 light = 7.17:1). Reserve --muted (#7a7a7a / #737373) strictly for tertiary line numbers and ticks on --bg, as it dips below 4.5:1 on --surface.
-- Structural Lines (--hairline, --hairline-strong): 1px borders (#2a2a2a / #e5e5e5) define every card, table, and section seam; --hairline-strong (#3a3a3a / #d4d4d4) marks active hover/focus borders.
-- Signature Accent (--dot, --dot-strong): #f23a2f (dark) / #e1261c (light) is reserved exclusively for (1) the invariant . period in the .hamza dev wordmark, (2) the pulsing live availability dot, (3) active terminal carets, and (4) the single active focal point inside technical diagrams. Use --dot-strong (#ff4a3e dark / #c41e15 light) if short red text ever appears on --surface. Never apply red to button backgrounds or large card fills.
-- Orchid is the default on first load (data-accent="orchid"). Toggle to grayscale (data-accent="default"). Remember the choice in hamza.accent after mount, with in-memory fallback. Use --accent only for the active nav link, reading-progress hairline, gutter syntax markers, hero shader ink, fifth chart series and service indices, selected tab indicator and label, open disclosure plus, active diagram node and edge, one border-beam pass, status badge text and link hover underlines.
-- Keep grayscale surfaces, focus rings and geometry unchanged. No gradients or red button or panel fills. Require 4.5:1 minimum for orchid against the adjacent surface. Dark uses orchid.s500 (#db60ca, 6.16:1 on #0a0a0a). Light mode MUST step down to orchid.s700 (#a82496, 6.25:1 on #ffffff and 5.74:1 on #f5f5f5). If #db60ca is ever used as a pill fill, pair strictly with #111111 ink (5.88:1), never white text (3.21:1).
-- Orchid swatches document the palette only. Rule, dot and mark backgrounds describe isolated strokes or glyphs. Pair error and warning marks with readable text and shape cues.
-- Chart Tokens (--chart-1 .. --chart-5): Data visualizations in Bklit UI use grayscale tiers (--fg, --muted-strong, --muted, --hairline-strong) plus a single focal series (one diagram point only).
+Source · [Goal Cup](https://agentcommunity.org/goalcup), Chromium at 1440px on 2026-12-24. The reference block records the loaded --gc-* values and sampled surfaces. The outer body is white. Use the event shell’s paper as the portfolio canvas. Light is the initial theme. The reference dark variables define the other theme. Store runtime values only in src/styles/tokens.css and expose utilities through @theme inline.
+
+- --bg and --surface use paper and raised paper. --fg and --fg-soft use ink. --muted and --muted-strong use the measured secondary ink. Decorative separators use --hairline. Use --hairline-strong or ink for functional boundaries.
+- --accent is Goal Cup yellow, a single named hue without a dedicated ramp. --accent-ink is the dark ink for yellow fills. --accent-soft uses the measured soft paper. Mint, lavender, sky and peach provide secondary fills. The default CTA pairs ink with yellow, reversing on hover. Clock digits sit on ink. Use --accent-text for small highlights and --accent-mark for rules, charts and the beam.
+- Use accent for primary actions, current navigation, reading progress, syntax markers, badges, stack tags, selected stage, expanded plus, active nodes and edges, chart focal values, beam, link hover and full-bleed hero shader. Orchid is an optional persisted legacy variant. No gradients, shadows or red fills.
+- Preserve --dot and --dot-strong in both themes. Use signal red only for the wordmark period, live pulse, terminal caret and one diagram focal point. The reference brand dot is red.
+- Focus uses --focus. Text needs 4.5:1, large display text and meaningful graphics need 3:1. For functional colors use the first passing whole-percent sRGB mix toward the theme ink. Hero bounds include a one-channel rounding allowance. Preserve original decorative rules.
+
+| Application | Original | Backdrop | Original ratio | Adjusted | Ratio |
+| --- | --- | --- | ---: | --- | ---: |
+| Yellow text and numbered nodes | #f7dc43 | #f6f3ec | 1.24 | #7c7029 | 4.505 |
+| Yellow rules and chart marks | #f7dc43 | #f6f3ec | 1.24 | #9b8c2f | 3.063 |
+| Pastel secondary text, worst cell | #66685e | #d2c5ef | 3.50 | #55574e | 4.537 |
+| Light control border | #a9a79d | #f6f3ec | 2.18 | #8f8d84 | 3.003 |
+| Dark control border | #6a6e62 | #22251e | 2.97 | #6b6f63 | 3.018 |
+| Light warning text | #a2670a | #f6f3ec | 4.23 | #9b630a | 4.530 |
+| Dark hero labels | #b8bbaf | #5e5726 | 3.76 | #caccc0 | 4.503 |
+| Dark hero focus | #8c78ca | #5e5726 | 1.97 | #ad9ed3 | 3.002 |
+| Light orchid hero labels | #66685e | #deb4d1 | 3.12 | #4e5048 | 4.505 |
+| Light orchid hero focus | #8c78ca | #deb4d1 | 2.04 | #6f609c | 3.018 |
+| Dark orchid hero focus | #8c78ca | #56324e | 2.88 | #8f7ccb | 3.014 |
 
 ## Typography
 
@@ -296,7 +416,7 @@ Strict 12-column desktop grid centered inside max-width: 1200px with 24px horizo
 
 ## Elevation & Depth
 
-Zero drop shadows in dark mode; tonal layers and 1px hairlines carry all visual separation.
+Zero drop shadows in either theme; tonal layers and 1px hairlines carry all visual separation.
 - Level 0 (Canvas): --bg (#0a0a0a / #ffffff).
 - Level 1 (Cards, Terminals, Diagram Frames): --surface (#1a1a1a / #f5f5f5) bounded by 1px solid var(--hairline).
 - Level 2 (Interactive Hover / Active Panels): Border intensifies from --hairline to --hairline-strong; no vertical box-shadow bloom.
@@ -314,7 +434,7 @@ Architectural sharpness across every container—never puffy pill cards or overs
 
 Motion obeys interface-craft restraint: animations must orient the user or demonstrate real system state, never entertain passively. Wrap the root app in `<MotionConfig reducedMotion="user">` and `<LazyMotion features={domAnimation}>`.
 - Scroll Engine: Lenis smooth scroll (lerp: 0.1, duration: 1.2) synced to Motion's frame loop (autoRaf: false); automatically bypassed when prefers-reduced-motion: reduce is active.
-- Hero Shader Control: @paper-design/shaders-react Dithering fills section 01 including the clock strip behind a 70% --bg legibility veil. Its colorFront uses --accent, defaulting to orchid with a user-selectable grayscale alternative. Within the hero, --muted resolves to --muted-strong for dial contrast. Light grayscale maps hero --muted-strong to --fg-soft. The shader runs at calm speed={0.18}. An explicit, keyboard-accessible Pause background button in the hero bottom corner toggles speed={0} at frame={4200}, persisted in localStorage and auto-paused under reduced motion.
+- Hero Shader Control: @paper-design/shaders-react Dithering fills section 01 including the clock strip behind a 70% --bg legibility veil. Its colorFront uses --accent, defaulting to yellow with an optional orchid alternative. Within the hero, --muted resolves to --muted-strong for dial contrast. Use the scoped hero contrast adjustments above. The shader runs at calm speed={0.18}. An explicit, keyboard-accessible Pause background button in the hero bottom corner toggles speed={0} at frame={4200}, persisted in localStorage and auto-paused under reduced motion.
 - Interactive Micro-Timing:
 - Hover/focus border transitions: 150ms–180ms CSS transitions (transform, opacity, border-color only).
 - Tab/Nav sliding indicators (layoutId): spring { stiffness: 450, damping: 34 }.
@@ -331,8 +451,8 @@ Write like a systems engineer authoring an RFC or technical release note: concis
 
 ## Components
 
-Every interactive component MUST implement five explicit states: default, hover, focus-visible (2px solid var(--fg) with 2px offset), active/pressed, and disabled or loading/error where asynchronous.
-- Primary Button (button-primary): Monochrome inverted solid (bg-fg text-bg), 4px radius, 44px height, monospace 14px label. Zero red backgrounds.
+Every interactive component MUST implement five explicit states: default, hover, focus-visible (2px solid var(--focus) with 2px offset), active/pressed, and disabled or loading/error where asynchronous.
+- Primary Button (button-primary): Ink and accent pair, 4px radius, 44px height, monospace 14px label. Zero red backgrounds.
 - Secondary Button (button-secondary): Canvas fill (bg-bg), 1px solid var(--hairline-strong), shifts to --surface on hover.
 - Hairline Matrix Card (card-surface): --surface background, 1px solid var(--hairline), transitions border to --hairline-strong on hover. Contains top monospace index + status badge, Inter Tight title, --muted-strong description, stack tags, and footer action row.
 - Interactive Terminal Window: Top bar with three muted monochrome dots (never macOS red/yellow/green dots) + illustrative monospace path (~/leadmap/lead-research.sh), JetBrains Mono body, blinking --dot cursor.
@@ -349,6 +469,6 @@ Every interactive component MUST implement five explicit states: default, hover,
 - DON'T put red (--dot) on button backgrounds, card fills, or section banners.
 - DON'T mix Neo-brutalist thick borders, Retro UI shadows, unDraw cartoon illustrations, or generic purple-pink SaaS hero gradients into this interface.
 - DON'T install GSAP, Anime.js, Moment.js, or Lucide duplicates alongside Motion and Phosphor Icons.
-- DON'T place --muted (#737373 / #7a7a7a) text onto --surface cards (#f5f5f5 / #1a1a1a); promote card secondary text to --muted-strong.
+- DON'T use line-number ink for card descriptions. Use --muted-strong.
 
 Follow [ARCHITECTURE.md](ARCHITECTURE.md) for the binding stack, providers, content and registry contracts. See [WIREFRAME.md](WIREFRAME.md) for each state and breakpoint.
