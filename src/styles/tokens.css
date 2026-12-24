@@ -31,7 +31,7 @@
   --cta-text: var(--accent);
   --clock-ink: var(--accent);
   --hero-label: var(--muted-strong);
-  --hero-focus: var(--focus);
+  --hero-focus: #8a76c6;
   --orchid-s50: #fdf2fb;
   --orchid-s100: #fbe5f8;
   --orchid-s200: #f5c7ef;
@@ -147,7 +147,7 @@
   --accent-ink: var(--orchid-ink);
   --clock-ink: var(--accent);
   --hero-label: var(--muted-strong);
-  --hero-focus: #8f7ccb;
+  --hero-focus: #9d8ccf;
 }
 
 #hero {

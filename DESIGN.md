@@ -395,7 +395,8 @@ Source · [Goal Cup](https://agentcommunity.org/goalcup), Chromium at 1440px on 
 | Dark hero focus | #8c78ca | #5e5726 | 1.97 | #ad9ed3 | 3.002 |
 | Light orchid hero labels | #66685e | #deb4d1 | 3.12 | #4e5048 | 4.505 |
 | Light orchid hero focus | #8c78ca | #deb4d1 | 2.04 | #6f609c | 3.018 |
-| Dark orchid hero focus | #8c78ca | #56324e | 2.88 | #8f7ccb | 3.014 |
+| Light hero focus | #8c78ca | #f5e696 | 2.94 | #8a76c6 | 3.033 |
+| Dark orchid hero focus | #8c78ca | #693860 | 2.42 | #9d8ccf | 3.034 |
 
 ## Typography
 
@@ -434,7 +435,7 @@ Architectural sharpness across every container—never puffy pill cards or overs
 
 Motion obeys interface-craft restraint: animations must orient the user or demonstrate real system state, never entertain passively. Wrap the root app in `<MotionConfig reducedMotion="user">` and `<LazyMotion features={domAnimation}>`.
 - Scroll Engine: Lenis smooth scroll (lerp: 0.1, duration: 1.2) synced to Motion's frame loop (autoRaf: false); automatically bypassed when prefers-reduced-motion: reduce is active.
-- Hero Shader Control: @paper-design/shaders-react Dithering fills section 01 including the clock strip behind a 70% --bg legibility veil. Its colorFront uses --accent, defaulting to yellow with an optional orchid alternative. Within the hero, --muted resolves to --muted-strong for dial contrast. Use the scoped hero contrast adjustments above. The shader is static at frame={4200} by default; it runs at speed={0.18} only while a fine pointer hovers the hero or focus is inside it, and holds its current frame on exit. The explicit, keyboard-accessible Disable motion control opts out entirely and persists in localStorage; reduced motion and coarse pointers keep it static.
+- Hero Shader Control: @paper-design/shaders-react Dithering fills section 01 including the clock strip behind a theme-specific --bg legibility veil. Its colorFront uses --accent, defaulting to yellow with an optional orchid alternative. Within the hero, --muted resolves to --muted-strong for dial contrast. Use the scoped hero contrast adjustments above. Keep the shader loop at speed 0.6. Pin the visible frame at 4200 initially, release it during fine mouse hover or keyboard focus across the hero and clocks, then hold the reached frame on exit. Coarse pointers stay static. Explain idle and disabled states visibly. Persist both the opt-out and explicit consent to override reduced motion for this shader alone. Use size 3, scale 1.1 and 1.06 overscan for up to 8px of pointer shift per axis. Yellow uses 50% light and 70% dark veils. Orchid uses 70% light and 60% dark.
 - Interactive Micro-Timing:
 - Hover/focus border transitions: 150ms–180ms CSS transitions (transform, opacity, border-color only).
 - Tab/Nav sliding indicators (layoutId): spring { stiffness: 450, damping: 34 }.
@@ -463,7 +464,7 @@ Every interactive component MUST implement five explicit states: default, hover,
 
 
 - DO use CSS semantic tokens (var(--bg), var(--surface), var(--fg), var(--muted-strong), var(--hairline), var(--dot)) exclusively across every component.
-- DO verify the Disable motion control freezes the hero shader at speed={0} and render a crisp CSS dot-grid fallback if WebGL2 fails to initialize.
+- DO verify the Disable motion control freezes the hero shader by pinning its visible frame and render a crisp CSS dot-grid fallback if WebGL2 fails to initialize.
 - DO use @phosphor-icons/react (regular for 16px chrome, duotone for 24–32px feature icons) with aria-hidden="true" on decorative icons and explicit aria-label on icon-only buttons.
 - DO keep all verified links (ranahamxa098@gmail.com, github.com/ranahamza16, linkedin.com/in/hamza-rana16, /resume.pdf) intact and never fabricate metrics, employers, or testimonials.
 - DON'T put red (--dot) on button backgrounds, card fills, or section banners.

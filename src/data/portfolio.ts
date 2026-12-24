@@ -199,6 +199,7 @@ export const hero = {
   cv: shell.cv,
   pause: "Disable motion",
   resume: "Enable motion",
+  motionOff: "Motion is off. Enable it to animate on hover.",
   hoverHint: "Hover to animate",
   reduced: "Background paused by your motion settings.",
   fallback: "Background unavailable. Showing static dots.",

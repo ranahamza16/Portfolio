@@ -1,9 +1,9 @@
 "use client";
 
 import {
-  Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode,
+  Component, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode,
 } from "react";
-import { Dithering } from "@paper-design/shaders-react";
+import { ShaderMount, getShaderColorFromString } from "@paper-design/shaders-react";
 import { ArrowDownRightIcon, MapPinIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { DotPattern } from "@/components/ui/dot-pattern";
@@ -12,8 +12,12 @@ import { SlidingNumber } from "@/components/ui/sliding-number";
 import { hero, portfolio } from "@/data/portfolio";
 
 const preference = "(prefers-reduced-motion: reduce)";
+const HOVER_SPEED = 0.6;
+const IDLE_FRAME = 4200;
+const restingTransform = "translate3d(0, 0, 0) scale(1.06)";
+const consentKey = "hamza.motionOptIn";
 const pauseKey = "hamza.pause";
-const button = "inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm border px-5 py-3 font-mono text-label-lg tabular-nums active:underline motion-safe:transition-colors motion-safe:duration-180 aria-disabled:pointer-events-none";
+const button = "inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm border px-5 py-3 font-mono text-label-lg tabular-nums active:underline motion-safe:transition-colors motion-safe:duration-180 aria-disabled:pointer-events-none aria-disabled:opacity-60";
 
 function destination(href: string) {
   return href && href !== "#" ? { href } : { role: "link", "aria-disabled": true };
@@ -59,20 +63,31 @@ function useBackdrop(reduced: boolean, active: boolean) {
   const layer = useRef<HTMLDivElement>(null);
   const pauseButton = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(false);
-  const [hasPlayed, setHasPlayed] = useState(false);
+  const [optIn, setOptIn] = useState(false);
+  const [held, setHeld] = useState(IDLE_FRAME);
+  const enteredAt = useRef<number | null>(null);
+  const shiftRef = useRef<HTMLDivElement>(null);
   const [colors, setColors] = useState<ReturnType<typeof palette>>();
   const [phase, setPhase] = useState<"initial" | "ready" | "failed">("initial");
-  const frozen = paused || reduced || !active;
-  const speed = frozen ? 0 : 0.18;
-  const frame = frozen ? ((paused || reduced || !hasPlayed) ? 4200 : undefined) : undefined;
+  const motionAllowed = !paused && (!reduced || optIn);
+  const running = motionAllowed && active && phase === "ready";
+  const frame = running ? undefined : held;
+  const rest = reduced && !optIn ? "none" : restingTransform;
 
-  useEffect(() => {
-    if (!frozen) {
-      // This one-way latch records that the shader has rendered an active frame.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setHasPlayed(true);
+  useLayoutEffect(() => {
+    if (running) {
+      enteredAt.current = performance.now();
+      return;
     }
-  }, [frozen]);
+    if (shiftRef.current) shiftRef.current.style.transform = rest;
+    const start = enteredAt.current;
+    if (start !== null) {
+      enteredAt.current = null;
+      const elapsed = performance.now() - start;
+      // Commit the elapsed time before the first pinned paint.
+      setHeld(previous => previous + elapsed * HOVER_SPEED);
+    }
+  }, [running, rest]);
 
   useEffect(() => {
     const element = layer.current!;
@@ -94,7 +109,10 @@ function useBackdrop(reduced: boolean, active: boolean) {
     }
     window.addEventListener("unhandledrejection", onInitializationError);
     const start = window.setTimeout(() => {
-      try { setPaused(localStorage.getItem(pauseKey) === "true"); }
+      try {
+        setPaused(localStorage.getItem(pauseKey) === "true");
+        setOptIn(localStorage.getItem(consentKey) === "true");
+      }
       catch { /* Storage is optional. */ }
       updateColors();
       setPhase(probe() ? "ready" : "failed");
@@ -109,11 +127,14 @@ function useBackdrop(reduced: boolean, active: boolean) {
   }, []);
 
   const toggle = useCallback(() => {
-    const next = !paused;
-    setPaused(next);
-    try { localStorage.setItem(pauseKey, String(next)); }
-    catch { /* Keep the explicit choice in memory. */ }
-  }, [paused]);
+    const consent = !motionAllowed && reduced;
+    setPaused(motionAllowed);
+    setOptIn(consent);
+    try {
+      localStorage.setItem(pauseKey, String(motionAllowed));
+      localStorage.setItem(consentKey, String(consent));
+    } catch { /* Keep the explicit choice in memory. */ }
+  }, [motionAllowed, reduced]);
 
   const retry = useCallback(() => {
     if (!probe()) return;
@@ -122,30 +143,41 @@ function useBackdrop(reduced: boolean, active: boolean) {
     pauseButton.current?.focus({ preventScroll: true });
   }, []);
 
-  return { layer, pauseButton, phase, colors, paused, reduced, speed, frame, toggle, retry };
+  return { layer, pauseButton, phase, colors, shiftRef, rest, motionAllowed, running, reduced, held, frame, toggle, retry };
 }
 
 type Backdrop = ReturnType<typeof useBackdrop>;
 
 // Full-bleed decorative layer. The veil keeps every text slot above 4.5:1.
 function BackdropLayer({ state }: { state: Backdrop }) {
-  const { layer, phase, colors, speed, frame } = state;
+  const { layer, phase, colors, shiftRef, rest, held, frame } = state;
   return (
     <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-bg">
       {phase === "ready" && colors ? (
         <ShaderBoundary fail={() => state.retry()}>
-          <Dithering {...colors} className="size-full" shape="warp" size={2} scale={1.4}
-            type="4x4" minPixelRatio={1} maxPixelCount={1600000}
-            speed={speed} frame={frame} />
+          <div ref={shiftRef} className="size-full will-change-transform" style={{ transform: rest }}>
+            {/* Paper seeks once on frame changes. Pin the pattern independently of its clock. */}
+            <ShaderMount className="size-full" fragmentShader={process.env.HERO_DITHER!}
+              minPixelRatio={1} maxPixelCount={1600000} speed={HOVER_SPEED} frame={frame}
+              uniforms={{
+                u_held: held / 1000, u_running: frame === undefined ? 1 : 0,
+                u_colorBack: getShaderColorFromString(colors.colorBack),
+                u_colorFront: getShaderColorFromString(colors.colorFront),
+                u_shape: 2, u_type: 3, // Paper warp and 4x4 Bayer
+                u_pxSize: 3, u_scale: 1.1, u_fit: 0, u_rotation: 0,
+                u_offsetX: 0, u_offsetY: 0, u_originX: 0.5, u_originY: 0.5,
+                u_worldWidth: 0, u_worldHeight: 0,
+              }} />
+          </div>
         </ShaderBoundary>
       ) : <DotPattern />}
-      <div className="absolute inset-0 bg-bg/70" />
+      <div className="absolute inset-0 bg-bg/50 [[data-theme=dark]_&]:bg-bg/70 [[data-accent=orchid]_&]:bg-bg/70 [[data-theme=dark][data-accent=orchid]_&]:bg-bg/60" />
     </div>
   );
 }
 
 function BackdropControls({ state }: { state: Backdrop }) {
-  const { pauseButton, phase, paused, reduced, toggle, retry } = state;
+  const { pauseButton, phase, motionAllowed, running, reduced, toggle, retry } = state;
   return (
     <div className="mt-8 flex min-h-11 flex-wrap items-end justify-end gap-2">
       <span role="status" className="rounded-sm bg-bg px-2 py-1 text-body-sm text-muted-strong">
@@ -157,16 +189,18 @@ function BackdropControls({ state }: { state: Backdrop }) {
           {hero.retry}
         </button>
       )}
-      {!reduced && !paused && <span className="font-mono text-label-md text-muted-strong">{hero.hoverHint}</span>}
-      <button ref={pauseButton} aria-pressed={paused}
-        aria-disabled={reduced || phase !== "ready"}
-        aria-describedby={reduced ? "motion-note" : undefined}
-        onClick={() => { if (!reduced && phase === "ready") toggle(); }}
+      <span className={"font-mono text-label-md text-muted-strong" + (running ? " invisible" : "")}>
+        {motionAllowed ? hero.hoverHint : hero.motionOff}
+      </span>
+      <button ref={pauseButton} aria-pressed={motionAllowed}
+        aria-disabled={phase !== "ready"}
+        aria-describedby={reduced && !motionAllowed ? "motion-note" : undefined}
+        onClick={() => { if (phase === "ready") toggle(); }}
         className={button + " cursor-pointer border-hairline-strong bg-bg hover:bg-surface"}>
-        {paused ? <PlayIcon size={16} aria-hidden /> : <PauseIcon size={16} aria-hidden />}
-        {paused ? hero.resume : hero.pause}
+        {!motionAllowed ? <PlayIcon size={16} aria-hidden /> : <PauseIcon size={16} aria-hidden />}
+        {!motionAllowed ? hero.resume : hero.pause}
       </button>
-      {reduced && <span id="motion-note" className="sr-only">{hero.reduced}</span>}
+      {reduced && !motionAllowed && <span id="motion-note" className="sr-only">{hero.reduced}</span>}
     </div>
   );
 }
@@ -257,6 +291,7 @@ export function HeroSection() {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(false);
   const backdrop = useBackdrop(reduced, active);
+  const canAnimate = () => !document.hidden && !matchMedia("(pointer: coarse)").matches;
   const { identity } = portfolio;
 
   useEffect(() => {
@@ -272,9 +307,21 @@ export function HeroSection() {
 
   return (
     <section id="hero" tabIndex={-1} aria-labelledby="hero-title"
-      onPointerEnter={e => { if (e.pointerType === "mouse") setActive(true); }}
-      onPointerLeave={e => { if (e.pointerType === "mouse") setActive(false); }}
-      onFocus={() => setActive(true)}
+      onPointerEnter={e => { if (e.pointerType === "mouse" && canAnimate()) setActive(true); }}
+      onPointerLeave={e => {
+        if (e.pointerType !== "mouse") return;
+        backdrop.shiftRef.current?.style.setProperty("transform", backdrop.rest);
+        setActive(false);
+      }}
+      onPointerMove={e => {
+        const shift = backdrop.shiftRef.current;
+        if (!shift || e.pointerType !== "mouse" || !backdrop.motionAllowed || !canAnimate()) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        shift.style.setProperty("transform", `translate3d(${-x * 16}px, ${-y * 16}px, 0) scale(1.06)`);
+      }}
+      onFocus={() => setActive(canAnimate())}
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActive(false); }}
       className="relative isolate scroll-mt-16 overflow-hidden border-t border-hairline bg-bg px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
       <BackdropLayer state={backdrop} />

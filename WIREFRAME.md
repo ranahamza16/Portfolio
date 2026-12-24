@@ -8,7 +8,7 @@ Use [DESIGN.md](DESIGN.md) for tokens, [ARCHITECTURE.md](ARCHITECTURE.md) for ru
 - **Tablet 768–1023px.** Hide the rail. Use two equal tracks with 24px insets and gap. Collapse navigation into the command trigger, wrap four-up groups to two and span long text, tabs and clocks across both.
 - **Mobile 390px.** Below 768px stack one column with 16px insets (358px usable at 390px), 16px gap and no rail. Only clocks, tabs and the optional deck scroll horizontally within their bounds. Keep controls at least 44px square and wrap long strings.
 - **8px rhythm.** Full-bleed `1px solid var(--hairline)` above 01–07. Give each band 112px top and bottom on desktop, 96px tablet and 64px mobile. Start with the heading (H1 in the hero, H2 elsewhere), 16px to thesis, 32px to content. Allow 48px between major groups, 24px card padding, 16px between text blocks and 8px within action groups. Reserve the 4px micro-step for icons and badges.
-- **Surfaces.** Section 01 layers a 70% --bg veil between full-bleed Dithering and all content, including the timezone strip. Use --bg canvas, --fg titles and --fg-soft body. Cards use --surface with 1px --hairline and 8px radius, zero for fused cells. All card secondary text uses --muted-strong. Reserve --muted for canvas ticks and line numbers. No shadows. Use --dot only for the .hamza dev period, live pulse, terminal caret and a single diagram focal point. Use Goal Cup paper by default, charcoal in dark mode, tinted service cells, ink clock tiles and yellow badges. Apply the hero contrast adjustments in DESIGN.md.
+- **Surfaces.** Section 01 layers a theme-specific --bg veil between full-bleed Dithering and all content, including the timezone strip. Use --bg canvas, --fg titles and --fg-soft body. Cards use --surface with 1px --hairline and 8px radius, zero for fused cells. All card secondary text uses --muted-strong. Reserve --muted for canvas ticks and line numbers. No shadows. Use --dot only for the .hamza dev period, live pulse, terminal caret and a single diagram focal point. Use Goal Cup paper by default, charcoal in dark mode, tinted service cells, ink clock tiles and yellow badges. Apply the hero contrast adjustments in DESIGN.md.
 
 ## Type schedule
 
@@ -39,7 +39,7 @@ Apply these states to every applicable slot below. Static text and structural ce
 | active / pressed | Strong border and visible underline, check or expanded indicator. Expose current, selected, expanded or pressed semantics as appropriate. Use stiffness 450 and damping 34 for moving selection indicators. |
 | disabled / loading | Prevent repeat input, keep readable labels, reserve dimensions with a static hairline skeleton and mark busy regions. |
 | empty / error | Hide absent optional records and false destinations. Keep useful static content. Announce failures politely, expose retry for recoverable operations and restore focus. |
-| prefers-reduced-motion: reduce | Native scrolling, static shader, instant selection, digits and disclosures. Stop pulse, caret blink, scramble, beam, fades, springs and morphs. Preserve all controls. |
+| prefers-reduced-motion: reduce | Native scrolling, static shader unless explicitly enabled, instant selection, digits and disclosures. Stop pulse, caret blink, scramble, beam, fades, springs and morphs. Preserve all controls. |
 
 Command Menu and case studies use a centered --bg panel with a 1px --hairline-strong edge, 72% black scrim and 8px backdrop blur. Leave 16px mobile insets. Focus inside on open, trap Tab, dismiss via Escape, close control or outside click, then return to trigger unless navigating. Use Phosphor regular 16px chrome with accessible names. All unlabeled layout and text slots belong to their section file. Vendor display names await the slug checks in ARCHITECTURE.md.
 
@@ -79,7 +79,7 @@ Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
 |023 | Hamza Rana / lead (8)                Dithering across full backdrop   |
 |    | Status + Multan, Pakistan (8)             Four short facts (4)        |
-|    | [Explore Work] [Download CV] (8)                           [Pause]    |
+|    | [Explore Work] [Download CV] (8)                  [Disable motion]    |
 |    | Multan / Visitor / San Francisco / New York / London / Dubai (12)     |
 +----+-----------------------------------------------------------------------+
 
@@ -96,7 +96,7 @@ Mobile 390px
 
 **Slots.** `@paper-design/shaders-react@0.0.84` Dithering across full backdrop with --accent ink behind the veil, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction. Keep the hero fact indices neutral above the shader.
 
-**Behavior.** Verify availability before showing the live badge. Link to Work once mounted and serve /resume.pdf. Start with static dots and clock placeholders. Use native Intl.DateTimeFormat for the six zones in ARCHITECTURE.md, UTC on failure. The full hero, including its timezone strip, stays still until a fine pointer hovers it or keyboard focus is inside. Bottom-right Disable motion stores the opt-out in `hamza.pause`; show “Hover to animate” beside the control unless reduced motion or opt-out is active. Reduced motion, opt-out, coarse pointers, hidden tab and window blur keep motion static. First idle and explicit disable/reduced states use `speed={0}` and `frame={4200}`. Hover runs at 0.18; pointer exit stops with `speed={0}` and holds its reached frame without resetting `frame`. Keep one shader instance through hover cycles. On WebGL2 failure retain dots and offer retry.
+**Behavior.** Verify availability before showing the live badge. Link to Work once mounted and serve /resume.pdf. Start with static dots and clock placeholders. Use native Intl.DateTimeFormat for the six zones in ARCHITECTURE.md, UTC on failure. Keep the shader loop at speed 0.6. Pin the visible frame at 4200 initially, release it during fine mouse hover or keyboard focus across the hero and clocks, then hold the reached frame on exit. Coarse pointers stay static. Explain idle and disabled states visibly. Persist both the opt-out and explicit consent to override reduced motion for this shader alone. Show Hover to animate or the motion-off explanation. Keep Enable motion actionable under reduced motion. Reset parallax on exit and omit transforms during unoverridden reduced motion. Retain dots and retry on WebGL2 failure.
 
 ## 02 · Selected work
 
