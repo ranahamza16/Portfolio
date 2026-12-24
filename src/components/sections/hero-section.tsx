@@ -1,8 +1,7 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/eyebrow";
 import {
-  Component, useEffect, useRef, useState, useSyncExternalStore, type ReactNode,
+  Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode,
 } from "react";
 import { Dithering } from "@paper-design/shaders-react";
 import { ArrowDownRightIcon, MapPinIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
@@ -20,7 +19,6 @@ function destination(href: string) {
   return href && href !== "#" ? { href } : { role: "link", "aria-disabled": true };
 }
 
-// Motion 12 reads the media query once. Subscribe to live OS changes as well.
 function subscribeMotion(notify: () => void) {
   const media = matchMedia(preference);
   media.addEventListener("change", notify);
@@ -49,17 +47,15 @@ function probe() {
   }
 }
 
+// Backdrop ink follows the personal accent, not the neutral ramp.
 function palette() {
   const root = document.documentElement;
   const css = getComputedStyle(root);
   const token = (name: string) => css.getPropertyValue(name).trim();
-  return {
-    colorBack: token("--bg"),
-    colorFront: token("--muted"),
-  };
+  return { colorBack: token("--bg"), colorFront: token("--accent") };
 }
 
-function Background({ reduced }: { reduced: boolean }) {
+function useBackdrop(reduced: boolean) {
   const layer = useRef<HTMLDivElement>(null);
   const pauseButton = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(false);
@@ -73,11 +69,10 @@ function Background({ reduced }: { reduced: boolean }) {
     const updateColors = () => setColors(palette());
     const observer = new MutationObserver(updateColors);
     observer.observe(document.documentElement, {
-      attributes: true, attributeFilter: ["data-theme"],
+      attributes: true, attributeFilter: ["data-theme", "data-accent"],
     });
     element.addEventListener("webglcontextlost", fail, true);
     element.addEventListener("webglcontextcreationerror", fail, true);
-    // Paper's WebGL constructor runs asynchronously outside React boundaries.
     function onInitializationError(event: PromiseRejectionEvent) {
       const canvas = element.querySelector("canvas");
       if (canvas && !canvas.parentElement?.hasAttribute("data-paper-shader")
@@ -102,55 +97,65 @@ function Background({ reduced }: { reduced: boolean }) {
     };
   }, []);
 
-  function toggle() {
+  const toggle = useCallback(() => {
     const next = !paused;
     setPaused(next);
     try { localStorage.setItem(pauseKey, String(next)); }
     catch { /* Keep the explicit choice in memory. */ }
-  }
+  }, [paused]);
 
-  function retry() {
+  const retry = useCallback(() => {
     if (!probe()) return;
     setColors(palette());
     setPhase("ready");
     pauseButton.current?.focus({ preventScroll: true });
-  }
+  }, []);
 
+  return { layer, pauseButton, phase, colors, frozen, reduced, toggle, retry };
+}
+
+type Backdrop = ReturnType<typeof useBackdrop>;
+
+// Full-bleed decorative layer. The veil keeps every text slot above 4.5:1.
+function BackdropLayer({ state }: { state: Backdrop }) {
+  const { layer, phase, colors, frozen } = state;
   return (
-    <>
-      <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-bg">
-        <div className="absolute inset-x-0 bottom-0 h-40 opacity-75 md:h-48"
-          style={{ maskImage: "linear-gradient(transparent, var(--fg) 45%, var(--fg) 60%, transparent)" }}>
-          {phase === "ready" && colors ? (
-            <ShaderBoundary fail={() => setPhase("failed")}>
-              <Dithering {...colors} className="size-full" shape="warp" size={2} scale={1.4}
-                type="4x4" minPixelRatio={1} maxPixelCount={1200000}
-                speed={frozen ? 0 : 0.18} frame={frozen ? 4200 : undefined} />
-            </ShaderBoundary>
-          ) : <DotPattern />}
-        </div>
-      </div>
-      <div className="mt-8 flex min-h-32 flex-wrap items-end justify-end gap-2 md:min-h-40">
-        <span role="status" className="bg-bg text-body-sm text-muted-strong">
-          {phase === "failed" ? hero.fallback : ""}
-        </span>
-        {phase === "failed" && (
-          <button onClick={retry} aria-label={hero.retryName}
-            className={button + " cursor-pointer border-hairline-strong bg-bg hover:bg-surface"}>
-            {hero.retry}
-          </button>
-        )}
-        <button ref={pauseButton} aria-pressed={frozen}
-          aria-disabled={reduced || phase !== "ready"}
-          aria-describedby={reduced ? "motion-note" : undefined}
-          onClick={() => { if (!reduced && phase === "ready") toggle(); }}
+    <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-bg">
+      {phase === "ready" && colors ? (
+        <ShaderBoundary fail={() => state.retry()}>
+          <Dithering {...colors} className="size-full" shape="warp" size={2} scale={1.4}
+            type="4x4" minPixelRatio={1} maxPixelCount={1600000}
+            speed={frozen ? 0 : 0.18} frame={frozen ? 4200 : undefined} />
+        </ShaderBoundary>
+      ) : <DotPattern />}
+      <div className="absolute inset-0 bg-bg/70" />
+    </div>
+  );
+}
+
+function BackdropControls({ state }: { state: Backdrop }) {
+  const { pauseButton, phase, frozen, reduced, toggle, retry } = state;
+  return (
+    <div className="mt-8 flex min-h-11 flex-wrap items-end justify-end gap-2">
+      <span role="status" className="rounded-sm bg-bg px-2 py-1 text-body-sm text-muted-strong">
+        {phase === "failed" ? hero.fallback : ""}
+      </span>
+      {phase === "failed" && (
+        <button onClick={retry} aria-label={hero.retryName}
           className={button + " cursor-pointer border-hairline-strong bg-bg hover:bg-surface"}>
-          {frozen ? <PlayIcon size={16} aria-hidden /> : <PauseIcon size={16} aria-hidden />}
-          {frozen ? hero.resume : hero.pause}
+          {hero.retry}
         </button>
-        {reduced && <span id="motion-note" className="sr-only">{hero.reduced}</span>}
-      </div>
-    </>
+      )}
+      <button ref={pauseButton} aria-pressed={frozen}
+        aria-disabled={reduced || phase !== "ready"}
+        aria-describedby={reduced ? "motion-note" : undefined}
+        onClick={() => { if (!reduced && phase === "ready") toggle(); }}
+        className={button + " cursor-pointer border-hairline-strong bg-bg hover:bg-surface"}>
+        {frozen ? <PlayIcon size={16} aria-hidden /> : <PauseIcon size={16} aria-hidden />}
+        {frozen ? hero.resume : hero.pause}
+      </button>
+      {reduced && <span id="motion-note" className="sr-only">{hero.reduced}</span>}
+    </div>
   );
 }
 
@@ -238,43 +243,43 @@ function Timezones({ reduced }: { reduced: boolean }) {
 
 export function HeroSection() {
   const reduced = useReducedMotion();
+  const backdrop = useBackdrop(reduced);
   const { identity } = portfolio;
   return (
     <section id="hero" tabIndex={-1} aria-labelledby="hero-title"
-      className="scroll-mt-16 border-t border-hairline bg-bg px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
-      <div className="mx-auto max-w-[1200px]">
-        <div className="relative isolate">
-          <div className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2 lg:grid-cols-12">
-            <p className="col-span-full font-mono text-label-md text-muted-strong"><Eyebrow>{hero.eyebrow}</Eyebrow></p>
-            <BlurFade reduced={reduced} className="min-w-0 lg:col-span-8">
-              <h1 id="hero-title" className="font-display text-headline-display"
-                style={{ fontSize: "clamp(2.5rem, 6vw, 4.25rem)" }}>{identity.name}</h1>
-              <p className="mt-4 max-w-[50ch] text-body-lg text-fg-soft">{hero.lead}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-2">
-                <a {...destination(hero.work.href)} className={button + " border-fg bg-fg text-bg hover:bg-fg-soft"}>
-                  {hero.work.label}<ArrowDownRightIcon size={16} aria-hidden />
-                </a>
-                <a {...destination(identity.resume)} download className={button + " border-hairline-strong bg-bg hover:bg-surface"}>
-                  {hero.cv}
-                </a>
-              </div>
-              <p className="mt-4 flex flex-wrap items-center gap-2 font-mono text-label-md text-muted-strong">
-                <MapPinIcon size={16} aria-hidden />{identity.location}
-                {identity.available === true && <span className="rounded-full bg-surface px-3 py-1">{hero.available}</span>}
-              </p>
-            </BlurFade>
-            <ul className="mt-6 self-start border-t border-hairline md:mt-0 lg:col-span-4">
-              {hero.facts.map(({ label, detail }, i) => (
-                <li key={label} className="flex items-center gap-3 border-b border-hairline py-4">
-                  <span className="font-mono text-label-sm text-muted-strong orchid:text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-medium">{label}</span>
-                  <span className="ml-auto text-right text-body-sm text-muted-strong">{detail}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <Background reduced={reduced} />
+      className="relative isolate scroll-mt-16 overflow-hidden border-t border-hairline bg-bg px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
+      <BackdropLayer state={backdrop} />
+      <div className="relative mx-auto max-w-[1200px]">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2 lg:grid-cols-12">
+          <p className="col-span-full font-mono text-label-md text-muted-strong">{hero.eyebrow}</p>
+          <BlurFade reduced={reduced} className="min-w-0 lg:col-span-8">
+            <h1 id="hero-title" className="font-display text-headline-display"
+              style={{ fontSize: "clamp(2.5rem, 6vw, 4.25rem)" }}>{identity.name}</h1>
+            <p className="mt-4 max-w-[50ch] text-body-lg text-fg-soft">{hero.lead}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-2">
+              <a {...destination(hero.work.href)} className={button + " border-fg bg-fg text-bg hover:bg-fg-soft"}>
+                {hero.work.label}<ArrowDownRightIcon size={16} aria-hidden />
+              </a>
+              <a {...destination(identity.resume)} download className={button + " border-hairline-strong bg-bg hover:bg-surface"}>
+                {hero.cv}
+              </a>
+            </div>
+            <p className="mt-4 flex flex-wrap items-center gap-2 font-mono text-label-md text-muted-strong">
+              <MapPinIcon size={16} aria-hidden />{identity.location}
+              {identity.available === true && <span className="rounded-full bg-surface px-3 py-1">{hero.available}</span>}
+            </p>
+          </BlurFade>
+          <ul className="mt-6 self-start border-t border-hairline md:mt-0 lg:col-span-4">
+            {hero.facts.map(({ label, detail }, i) => (
+              <li key={label} className="flex items-center gap-3 border-b border-hairline py-4">
+                <span className="font-mono text-label-sm text-muted-strong">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-medium">{label}</span>
+                <span className="ml-auto text-right text-body-sm text-muted-strong">{detail}</span>
+              </li>
+            ))}
+          </ul>
         </div>
+        <BackdropControls state={backdrop} />
         <Timezones reduced={reduced} />
       </div>
     </section>

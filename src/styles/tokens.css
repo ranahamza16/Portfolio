@@ -44,13 +44,13 @@
   --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-surface-exit: 150ms;
   --ease-surface-exit: cubic-bezier(0.4, 0, 1, 1);
-  --accent: var(--fg);
+  --accent: var(--orchid-accent);
   --orchid-ink: #111111;
   --chart-1: var(--fg);
   --chart-2: var(--muted-strong);
   --chart-3: var(--muted);
   --chart-4: var(--hairline-strong);
-  --chart-5: var(--dot);
+  --chart-5: var(--orchid-accent);
   --text-headline-display: 4.25rem;
   --text-headline-display--font-weight: 700;
   --text-headline-display--line-height: 1.02;
@@ -108,4 +108,18 @@
 
 :root[data-accent="orchid"] {
   --accent: var(--orchid-accent);
+}
+
+:root[data-accent="default"] {
+  --accent: var(--fg);
+  --chart-5: var(--dot);
+}
+
+/* Keep dial ticks readable even over a fully lit shader pixel. */
+#hero {
+  --muted: var(--muted-strong);
+}
+
+:root[data-theme="light"][data-accent="default"] #hero {
+  --muted-strong: var(--fg-soft);
 }

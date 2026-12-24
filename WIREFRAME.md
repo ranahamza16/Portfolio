@@ -8,7 +8,7 @@ Use [DESIGN.md](DESIGN.md) for tokens, [ARCHITECTURE.md](ARCHITECTURE.md) for ru
 - **Tablet 768–1023px.** Hide the rail. Use two equal tracks with 24px insets and gap. Collapse navigation into the command trigger, wrap four-up groups to two and span long text, tabs and clocks across both.
 - **Mobile 390px.** Below 768px stack one column with 16px insets (358px usable at 390px), 16px gap and no rail. Only clocks, tabs and the optional deck scroll horizontally within their bounds. Keep controls at least 44px square and wrap long strings.
 - **8px rhythm.** Full-bleed `1px solid var(--hairline)` above 01–07. Give each band 112px top and bottom on desktop, 96px tablet and 64px mobile. Start with label-md index/category, 8px to heading, 16px to thesis, 32px to content. Hero uses the sole H1, remaining bands H2. Allow 48px between major groups, 24px card padding, 16px between text blocks and 8px within action groups. Reserve the 4px micro-step for icons and badges.
-- **Surfaces.** Use --bg canvas, --fg titles and --fg-soft body. Cards use --surface with 1px --hairline and 8px radius, zero for fused cells. All card secondary text uses --muted-strong. Reserve --muted for canvas ticks and line numbers. No shadows. Use --dot only for the .hamza dev period, live pulse, terminal caret and a single diagram focal point. Apply DESIGN.md light and default orchid mappings without changing geometry.
+- **Surfaces.** Section 01 layers a 70% --bg veil between full-bleed Dithering and all content, including the timezone strip. Use --bg canvas, --fg titles and --fg-soft body. Cards use --surface with 1px --hairline and 8px radius, zero for fused cells. All card secondary text uses --muted-strong. Reserve --muted for canvas ticks and line numbers. No shadows. Use --dot only for the .hamza dev period, live pulse, terminal caret and a single diagram focal point. Apply DESIGN.md light and default orchid mappings without changing geometry.
 
 ## Type schedule
 
@@ -33,7 +33,7 @@ Apply these states to every applicable slot below. Static text and structural ce
 | State | Visual and interaction contract |
 |---|---|
 | default | Primary --fg fill with --bg ink. Secondary --bg with --fg ink and 1px --hairline-strong. Buttons 44px high, 12px × 20px padding, 4px radius. Status badges 4px × 12px, 9999px radius. |
-| Accent | Start with data-accent="orchid". Restore hamza.accent after mount or retain the session choice if storage fails. Use --accent for the numeric eyebrow prefix throughout and the slots below. Maintain 4.5:1 contrast in dark and light. Toggle off to restore the original grayscale styles. Keep --fg focus rings, surfaces, geometry and motion unchanged. |
+| Accent | Start with data-accent="orchid". Restore hamza.accent after mount or retain the session choice if storage fails. Use --accent for the numeric eyebrow prefix outside section 01 and the slots below. Maintain 4.5:1 contrast in dark and light. Toggle off to restore the original grayscale styles. Keep --fg focus rings, surfaces, geometry and motion unchanged. |
 | hover | Primary fill becomes --fg-soft, secondary becomes --surface. Strengthen interactive borders to --hairline-strong over 180ms. Underline text links with --accent in orchid mode. |
 | focus-visible | Immediate 2px solid var(--fg) outline, 2px offset, clear of sticky header and clipping. Match pointer disclosures on focus. |
 | active / pressed | Strong border and visible underline, check or expanded indicator. Expose current, selected, expanded or pressed semantics as appropriate. Use stiffness 450 and damping 34 for moving selection indicators. |
@@ -95,7 +95,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** `@paper-design/shaders-react@0.0.84` Dithering behind a readable text layer, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction. Use --accent for fact indices only within the facts.
+**Slots.** `@paper-design/shaders-react@0.0.84` Dithering across full backdrop with --accent ink behind the veil, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction. Keep the hero eyebrow and fact indices neutral above the shader.
 
 **Behavior.** Verify availability before showing the live badge. Link to Work once mounted and serve /resume.pdf. Start with static dots and clock placeholders. Use native Intl.DateTimeFormat for the six zones in ARCHITECTURE.md, UTC on failure. Bottom-right Pause background stores `hamza.pause` in localStorage. Pause or reduced motion forces `speed={0}` and `frame={4200}`, running speed is 0.18. On WebGL2 failure retain dots and offer retry.
 
