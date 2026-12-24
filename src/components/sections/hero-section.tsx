@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/eyebrow";
 import {
   Component, useEffect, useRef, useState, useSyncExternalStore, type ReactNode,
 } from "react";
@@ -54,7 +55,7 @@ function palette() {
   const token = (name: string) => css.getPropertyValue(name).trim();
   return {
     colorBack: token("--bg"),
-    colorFront: token(root.dataset.accent === "orchid" ? "--orchid-accent" : "--muted"),
+    colorFront: token("--muted"),
   };
 }
 
@@ -72,7 +73,7 @@ function Background({ reduced }: { reduced: boolean }) {
     const updateColors = () => setColors(palette());
     const observer = new MutationObserver(updateColors);
     observer.observe(document.documentElement, {
-      attributes: true, attributeFilter: ["data-theme", "data-accent"],
+      attributes: true, attributeFilter: ["data-theme"],
     });
     element.addEventListener("webglcontextlost", fail, true);
     element.addEventListener("webglcontextcreationerror", fail, true);
@@ -244,7 +245,7 @@ export function HeroSection() {
       <div className="mx-auto max-w-[1200px]">
         <div className="relative isolate">
           <div className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2 lg:grid-cols-12">
-            <p className="col-span-full font-mono text-label-md text-muted-strong">{hero.eyebrow}</p>
+            <p className="col-span-full font-mono text-label-md text-muted-strong"><Eyebrow>{hero.eyebrow}</Eyebrow></p>
             <BlurFade reduced={reduced} className="min-w-0 lg:col-span-8">
               <h1 id="hero-title" className="font-display text-headline-display"
                 style={{ fontSize: "clamp(2.5rem, 6vw, 4.25rem)" }}>{identity.name}</h1>
@@ -265,7 +266,7 @@ export function HeroSection() {
             <ul className="mt-6 self-start border-t border-hairline md:mt-0 lg:col-span-4">
               {hero.facts.map(({ label, detail }, i) => (
                 <li key={label} className="flex items-center gap-3 border-b border-hairline py-4">
-                  <span className="font-mono text-label-sm text-muted-strong">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-label-sm text-muted-strong orchid:text-accent">{String(i + 1).padStart(2, "0")}</span>
                   <span className="font-medium">{label}</span>
                   <span className="ml-auto text-right text-body-sm text-muted-strong">{detail}</span>
                 </li>

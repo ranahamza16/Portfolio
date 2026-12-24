@@ -108,5 +108,4 @@
 
 :root[data-accent="orchid"] {
   --accent: var(--orchid-accent);
-  --chart-5: var(--orchid-accent);
 }

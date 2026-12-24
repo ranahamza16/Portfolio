@@ -28,7 +28,7 @@ function TerminalGutter() {
             {lines.map(n => (
               <div key={n} className="flex h-10 flex-col items-center justify-center">
                 {String(n).padStart(3, "0")}
-                {shell.markers[n] && <span className="text-muted-strong">{shell.markers[n]}</span>}
+                {shell.markers[n] && <span className="text-muted-strong orchid:text-accent">{shell.markers[n]}</span>}
               </div>
             ))}
           </m.div>
@@ -93,7 +93,7 @@ export function SiteHeader() {
             {shell.sections.slice(1).map(({ id, label }) => (
               <a key={id} data-id={id} href={`#${id}`}
                 aria-current={activeId === id ? "location" : undefined}
-                className="min-h-11 items-center rounded-sm px-2 font-mono text-label-md text-muted-strong hover:text-fg hover:underline active:underline aria-current:text-accent xl:px-3">
+                className="min-h-11 items-center rounded-sm px-2 font-mono text-label-md text-muted-strong hover:text-fg hover:underline active:underline orchid:aria-[current=location]:text-accent xl:px-3">
                 {label}
               </a>
             ))}
@@ -105,7 +105,7 @@ export function SiteHeader() {
           <button className={utility} aria-label={shell.theme} aria-pressed={theme === "light"} onClick={toggleTheme}>
             <ThemeIcon weight="regular" size={16} aria-hidden="true" />
           </button>
-          <button className={utility + " aria-pressed:text-accent"} aria-label={shell.accent}
+          <button className={utility} aria-label={shell.accent}
             aria-pressed={accent === "orchid"} onClick={toggleAccent}>
             <FlowerIcon weight="regular" size={16} aria-hidden="true" />
           </button>

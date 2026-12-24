@@ -15,10 +15,10 @@ export function RouteRig({ route, prefix, children }: {
   const step = route.steps.find(item => item.id === selected);
   const highlights: Record<string, string> = {};
   if (step) {
-    highlights["--step-" + step.id] = "var(--chart-1)";
+    highlights["--step-" + step.id] = "var(--accent)";
     for (const item of route.steps) {
       if (item === step) break;
-      highlights["--edge-" + item.id] = "var(--chart-1)";
+      highlights["--edge-" + item.id] = "var(--accent)";
     }
   }
   const details = prefix + "-detail";

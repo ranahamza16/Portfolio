@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { ButtonCopy } from "@/components/ui/button-copy";
 import { contact, portfolio } from "@/data/portfolio";
@@ -9,7 +10,7 @@ export function ContactFooter() {
     <footer id="contact" tabIndex={-1} aria-labelledby="contact-title"
       className="min-h-[calc(100dvh-64px)] scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:min-h-[calc(100dvh-72px)] lg:scroll-mt-[72px] lg:py-28">
       <div className="mx-auto max-w-[1200px]">
-        <p className="font-mono text-label-md text-muted-strong">{contact.eyebrow}</p>
+        <p className="font-mono text-label-md text-muted-strong"><Eyebrow>{contact.eyebrow}</Eyebrow></p>
         <h2 id="contact-title" className="mt-2 font-display text-headline-lg">{contact.heading}</h2>
         <p className="mt-4 text-body-md text-fg-soft">{contact.thesis}</p>
         <div className="mt-8 grid items-start gap-6 md:grid-cols-2">

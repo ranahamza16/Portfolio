@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { useRef, useState } from "react";
 import { AnimatedBackground } from "@/components/ui/animated-background";
 import { engineering, portfolio } from "@/data/portfolio";
@@ -21,7 +22,7 @@ export function ProcessSection() {
     <section id="process" tabIndex={-1} aria-labelledby="process-title"
       className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
       <div className="mx-auto max-w-[1200px]">
-        <p className="font-mono text-label-md text-muted-strong">{engineering.eyebrow}</p>
+        <p className="font-mono text-label-md text-muted-strong"><Eyebrow>{engineering.eyebrow}</Eyebrow></p>
         <h2 id="process-title" className="mt-2 font-display text-headline-lg">{engineering.heading}</h2>
         <p className="mt-4 text-body-md text-fg-soft">{engineering.thesis}</p>
         <div ref={strip} role="tablist" aria-label={engineering.tabs}
@@ -42,7 +43,7 @@ export function ProcessSection() {
                     select(targets[event.key]);
                   }
                 }}
-                className="min-h-14 min-w-32 flex-1 scroll-mx-1 items-center justify-center gap-2 font-mono text-label-md text-muted-strong hover:underline focus-visible:-outline-offset-4 active:opacity-80 aria-selected:text-fg md:min-w-0">
+                className="min-h-14 min-w-32 flex-1 scroll-mx-1 items-center justify-center gap-2 font-mono text-label-md text-muted-strong hover:underline focus-visible:-outline-offset-4 active:opacity-80 aria-selected:text-accent md:min-w-0">
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{label}
               </button>
             ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { LeadMapFlow } from "@/components/diagrams/leadmap-flow";
 import { useState } from "react";
 import Image from "next/image";
@@ -82,7 +83,7 @@ function ProjectCard({ project, index, alt, triggerLabel }: {
       <ProjectMedia src={project.image} alt={alt} name={project.name} />
       <div className="mt-5 flex items-center justify-between gap-3">
         <span className="font-mono text-label-md text-muted-strong">{String(index + 1).padStart(2, "0")}</span>
-        <span className="rounded-full border border-hairline-strong bg-bg px-3 py-1 font-mono text-label-md text-muted-strong">{work.featured}</span>
+        <span className="rounded-full border border-hairline-strong bg-bg px-3 py-1 font-mono text-label-md text-muted-strong orchid:text-accent">{work.featured}</span>
       </div>
       <h3 className="mt-3 font-display text-headline-md">{project.name}</h3>
       <p className="mt-3 text-body-sm text-muted-strong">{project.summary}</p>
@@ -127,7 +128,7 @@ export function WorkSection() {
       className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 gap-y-2 md:grid-cols-12">
-          <p className="font-mono text-label-md text-muted-strong md:col-span-12">{work.eyebrow}</p>
+          <p className="font-mono text-label-md text-muted-strong md:col-span-12"><Eyebrow>{work.eyebrow}</Eyebrow></p>
           <h2 id="work-title" className="font-display text-headline-lg md:col-span-12">{work.heading}</h2>
           <p className="text-body-md text-muted-strong md:col-span-8">{work.thesis}</p>
         </div>

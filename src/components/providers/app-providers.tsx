@@ -55,7 +55,23 @@ function ScrollDriver() {
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
-  const [accent, setAccent] = useState<Accent>("default");
+  const [accent, updateAccent] = useState<Accent>("orchid");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = localStorage.getItem("hamza.accent");
+        if (saved === "default" || saved === "orchid") updateAccent(saved);
+      } catch { /* Keep the in-memory preference when storage is blocked. */ }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  function setAccent(next: Accent) {
+    updateAccent(next);
+    try { localStorage.setItem("hamza.accent", next); }
+    catch { /* The current session still reflects the choice. */ }
+  }
 
   useEffect(() => {
     const root = document.documentElement;

@@ -8,7 +8,7 @@ Use [DESIGN.md](DESIGN.md) for tokens, [ARCHITECTURE.md](ARCHITECTURE.md) for ru
 - **Tablet 768–1023px.** Hide the rail. Use two equal tracks with 24px insets and gap. Collapse navigation into the command trigger, wrap four-up groups to two and span long text, tabs and clocks across both.
 - **Mobile 390px.** Below 768px stack one column with 16px insets (358px usable at 390px), 16px gap and no rail. Only clocks, tabs and the optional deck scroll horizontally within their bounds. Keep controls at least 44px square and wrap long strings.
 - **8px rhythm.** Full-bleed `1px solid var(--hairline)` above 01–07. Give each band 112px top and bottom on desktop, 96px tablet and 64px mobile. Start with label-md index/category, 8px to heading, 16px to thesis, 32px to content. Hero uses the sole H1, remaining bands H2. Allow 48px between major groups, 24px card padding, 16px between text blocks and 8px within action groups. Reserve the 4px micro-step for icons and badges.
-- **Surfaces.** Use --bg canvas, --fg titles and --fg-soft body. Cards use --surface with 1px --hairline and 8px radius, zero for fused cells. All card secondary text uses --muted-strong. Reserve --muted for canvas ticks and line numbers. No shadows. Use --dot only for the .hamza dev period, live pulse, terminal caret and a single diagram focal point. Apply DESIGN.md light and optional orchid mappings without changing geometry.
+- **Surfaces.** Use --bg canvas, --fg titles and --fg-soft body. Cards use --surface with 1px --hairline and 8px radius, zero for fused cells. All card secondary text uses --muted-strong. Reserve --muted for canvas ticks and line numbers. No shadows. Use --dot only for the .hamza dev period, live pulse, terminal caret and a single diagram focal point. Apply DESIGN.md light and default orchid mappings without changing geometry.
 
 ## Type schedule
 
@@ -33,7 +33,8 @@ Apply these states to every applicable slot below. Static text and structural ce
 | State | Visual and interaction contract |
 |---|---|
 | default | Primary --fg fill with --bg ink. Secondary --bg with --fg ink and 1px --hairline-strong. Buttons 44px high, 12px × 20px padding, 4px radius. Status badges 4px × 12px, 9999px radius. |
-| hover | Primary fill becomes --fg-soft, secondary becomes --surface. Strengthen interactive borders to --hairline-strong over 180ms. Underline text links. |
+| Accent | Start with data-accent="orchid". Restore hamza.accent after mount or retain the session choice if storage fails. Use --accent for the numeric eyebrow prefix throughout and the slots below. Maintain 4.5:1 contrast in dark and light. Toggle off to restore the original grayscale styles. Keep --fg focus rings, surfaces, geometry and motion unchanged. |
+| hover | Primary fill becomes --fg-soft, secondary becomes --surface. Strengthen interactive borders to --hairline-strong over 180ms. Underline text links with --accent in orchid mode. |
 | focus-visible | Immediate 2px solid var(--fg) outline, 2px offset, clear of sticky header and clipping. Match pointer disclosures on focus. |
 | active / pressed | Strong border and visible underline, check or expanded indicator. Expose current, selected, expanded or pressed semantics as appropriate. Use stiffness 450 and damping 34 for moving selection indicators. |
 | disabled / loading | Prevent repeat input, keep readable labels, reserve dimensions with a static hairline skeleton and mark busy regions. |
@@ -65,7 +66,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** Sticky 64px desktop and 56px mobile. Use Motion Primitives `animated-background` for the current anchor, Unlumen Command Menu for ⌘K / Ctrl+K and the mobile menu, `@magicui/scroll-progress` for the 1px progress line and `@magicui/number-ticker` for the counter. The decorative rail spans 001–168.
+**Slots.** Sticky 64px desktop and 56px mobile. Use Motion Primitives `animated-background` for the current anchor, Unlumen Command Menu for ⌘K / Ctrl+K and the mobile menu, `@magicui/scroll-progress` for the 1px progress line and `@magicui/number-ticker` for the counter. The decorative rail spans 001–168. Active nav text, progress hairline and gutter syntax markers use --accent.
 
 **Behavior.** Skip to main content. Track mounted sections only, offset anchor targets by header height plus 8px. Arrow through matches and press Enter to navigate. Empty search results offer Clear. Retain native links if the menu fails. Theme toggles dark/light with a named pressed state.
 
@@ -94,7 +95,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** `@paper-design/shaders-react@0.0.84` Dithering behind a readable text layer, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction.
+**Slots.** `@paper-design/shaders-react@0.0.84` Dithering behind a readable text layer, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction. Use --accent for fact indices only within the facts.
 
 **Behavior.** Verify availability before showing the live badge. Link to Work once mounted and serve /resume.pdf. Start with static dots and clock placeholders. Use native Intl.DateTimeFormat for the six zones in ARCHITECTURE.md, UTC on failure. Bottom-right Pause background stores `hamza.pause` in localStorage. Pause or reduced motion forces `speed={0}` and `frame={4200}`, running speed is 0.18. On WebGL2 failure retain dots and offer retry.
 
@@ -126,7 +127,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** Motion Primitives `morphing-dialog` and `text-scramble` own case studies and monospace tags. Use `@magicui/border-beam` for a single neutral focus pass. Inside LeadMap, `@magicui/terminal` shows three monochrome dots, path and caret. Kokonut AI Tool Calls illustrates background tasks, lookup and scoring. Add the shared SeeCode trace in M6. `@kokonutui/card-stack` owns the optional Throw Deck.
+**Slots.** Motion Primitives `morphing-dialog` and `text-scramble` own case studies and monospace tags. Use `@magicui/border-beam` for one hover or focus pass. Inside LeadMap, `@magicui/terminal` shows three monochrome dots, path and caret. Kokonut AI Tool Calls illustrates background tasks, lookup and scoring. Add the shared SeeCode trace in M6. `@kokonutui/card-stack` owns the optional Throw Deck. Use --accent for the beam and status badge text.
 
 **Behavior.** Reserve 16:9 media for /leadmap.jpg and /eduig.jfif with descriptive fallback. Scramble at 30ms steps up to 400ms on mount or hover, never touch. Dialog enters in 320ms and exits in 150ms. Label workflow examples illustrative. Keep project demo and repository URLs null and controls absent until verified. Hide an empty archive. Support swipe, arrow keys and buttons with disabled endpoints.
 
@@ -154,7 +155,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** `@magicui/bento-grid` owns four equal fused cells. Each starts with label-md index and a 24px duotone `@phosphor-icons/react/ssr` icon, followed by H3, body-md and verified skill tags. Use the full mobile labels at every width.
+**Slots.** `@magicui/bento-grid` owns four equal fused cells. Each starts with label-md index and a 24px duotone `@phosphor-icons/react/ssr` icon, followed by H3, body-md and verified skill tags. Use the full mobile labels at every width. Service indices use --accent.
 
 **Behavior.** Keep capability cells static. Shared seams remain 1px. Omit missing details, including internal `[TODO]` scope, pricing and SLA. No fabricated offers or inactive action rows.
 
@@ -184,7 +185,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** SeeCode (`Aryanutkarsh/seecode`) owns the LeadMap hover trace. Anatomy (`wheresryan22/anatomy`) owns the EduIG-Pipeline four-tone server SVG and one client wrapper. `@bklit/bar-chart` and `@bklit/sparkline` own Fig. 1 only with verified data. Use --chart-1 through --chart-5 and text labels.
+**Slots.** SeeCode (`Aryanutkarsh/seecode`) owns the LeadMap hover trace. Anatomy (`wheresryan22/anatomy`) owns the EduIG-Pipeline four-tone server SVG and one client wrapper. `@bklit/bar-chart` and `@bklit/sparkline` own Fig. 1 only with verified data. Use --chart-1 through --chart-5 and text labels. Highlight the active node and edge with --accent.
 
 **Behavior.** Focus, hover or tap a node to inspect its route. Pin selection with Enter and clear with Escape. Keep a text path on failure. Load near viewport via `next/dynamic` with `ssr: false` and a hairline skeleton. Each chart has an immediate sibling `sr-only` table with matching units and rows. On error reveal the table and retry. Without rows omit the figure and its imports at runtime.
 
@@ -210,7 +211,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** Local semantic tablist with Motion Primitives `animated-background`. Map the four tabs to Architecture & Spec, Rapid Prototype, Production Hardening and Handoff & Telemetry. Use H3 for the selected stage and body-md for its proposed process.
+**Slots.** Local semantic tablist with Motion Primitives `animated-background`. Map the four tabs to Architecture & Spec, Rapid Prototype, Production Hardening and Handoff & Telemetry. Use H3 for the selected stage and body-md for its proposed process. Use --accent for the selected tab label and indicator.
 
 **Behavior.** Start on Spec. Left/Right and Home/End move and select with roving focus. Keep the selected tab in view and connect it to its tabpanel. If interaction fails keep the ordered text readable. Never present stages as service guarantees.
 
@@ -240,7 +241,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** Grayscale /profile.jpeg at 4:5, 4px radius, contrast-105. Local profile and separate campus list. Kokonut Uptime Card (CD-14) owns verified 90-day activity only. Motion Primitives `disclosure` owns five indexed FAQ rows with H3 questions, Phosphor plus and body-md answers.
+**Slots.** Grayscale /profile.jpeg at 4:5, 4px radius, contrast-105. Local profile and separate campus list. Kokonut Uptime Card (CD-14) owns verified 90-day activity only. Motion Primitives `disclosure` owns five indexed FAQ rows with H3 questions, Phosphor plus and body-md answers. Use --accent for the open disclosure plus.
 
 **Behavior.** On image failure retain name and studies. Let affiliations span 12 columns without activity. Never conflate campus roles with employment. Hide empty employment, certification and testimonial arrays. Start disclosures closed. Enter or Space toggles aria-expanded, rotating the plus and expanding the answer while retaining focus.
 
@@ -272,6 +273,6 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** Local mailto CTA, phone and social anchors. SmoothUI `button-copy` only, with Phosphor copy icon and zero GSAP dependencies. The local sitemap uses H3 group names and body-md links. Projects point to internal cases until external destinations are verified.
+**Slots.** Local mailto CTA, phone and social anchors. SmoothUI `button-copy` only, with Phosphor copy icon and zero GSAP dependencies. The local sitemap uses H3 group names and body-md links. Projects point to internal cases until external destinations are verified. Use --accent for link underlines on hover.
 
 **Behavior.** Copy ranahamxa098@gmail.com on activation. Disable duplicate requests while pending. Announce “Copied ✓” via `aria-live="polite"` for 2000ms then restore Copy address. On denial or missing clipboard keep the address selectable and offer manual copy and retry. Hide empty destinations.

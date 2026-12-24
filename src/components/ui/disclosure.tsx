@@ -25,7 +25,7 @@ export function Disclosure({ index, question, answer }: {
           <span className="font-mono text-label-md text-muted-strong">{String(index + 1).padStart(2, "0")}</span>
           {question}
           <PlusIcon size={24} aria-hidden="true"
-            className={`ml-auto shrink-0 transition-transform duration-180 motion-reduce:transition-none [@media(scripting:none)]:hidden ${open ? "rotate-45" : ""}`} />
+            className={`ml-auto shrink-0 transition-transform duration-180 motion-reduce:transition-none [@media(scripting:none)]:hidden ${open ? "rotate-45 text-accent" : ""}`} />
         </button>
       </h3>
       <m.div id={id} initial={false} aria-hidden={!open} className="overflow-hidden"
