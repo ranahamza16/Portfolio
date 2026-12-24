@@ -55,13 +55,24 @@ function palette() {
   return { colorBack: token("--bg"), colorFront: token("--accent") };
 }
 
-function useBackdrop(reduced: boolean) {
+function useBackdrop(reduced: boolean, active: boolean) {
   const layer = useRef<HTMLDivElement>(null);
   const pauseButton = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
   const [colors, setColors] = useState<ReturnType<typeof palette>>();
   const [phase, setPhase] = useState<"initial" | "ready" | "failed">("initial");
-  const frozen = paused || reduced;
+  const frozen = paused || reduced || !active;
+  const speed = frozen ? 0 : 0.18;
+  const frame = frozen ? ((paused || reduced || !hasPlayed) ? 4200 : undefined) : undefined;
+
+  useEffect(() => {
+    if (!frozen) {
+      // This one-way latch records that the shader has rendered an active frame.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setHasPlayed(true);
+    }
+  }, [frozen]);
 
   useEffect(() => {
     const element = layer.current!;
@@ -111,21 +122,21 @@ function useBackdrop(reduced: boolean) {
     pauseButton.current?.focus({ preventScroll: true });
   }, []);
 
-  return { layer, pauseButton, phase, colors, frozen, reduced, toggle, retry };
+  return { layer, pauseButton, phase, colors, paused, reduced, speed, frame, toggle, retry };
 }
 
 type Backdrop = ReturnType<typeof useBackdrop>;
 
 // Full-bleed decorative layer. The veil keeps every text slot above 4.5:1.
 function BackdropLayer({ state }: { state: Backdrop }) {
-  const { layer, phase, colors, frozen } = state;
+  const { layer, phase, colors, speed, frame } = state;
   return (
     <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-bg">
       {phase === "ready" && colors ? (
         <ShaderBoundary fail={() => state.retry()}>
           <Dithering {...colors} className="size-full" shape="warp" size={2} scale={1.4}
             type="4x4" minPixelRatio={1} maxPixelCount={1600000}
-            speed={frozen ? 0 : 0.18} frame={frozen ? 4200 : undefined} />
+            speed={speed} frame={frame} />
         </ShaderBoundary>
       ) : <DotPattern />}
       <div className="absolute inset-0 bg-bg/70" />
@@ -134,7 +145,7 @@ function BackdropLayer({ state }: { state: Backdrop }) {
 }
 
 function BackdropControls({ state }: { state: Backdrop }) {
-  const { pauseButton, phase, frozen, reduced, toggle, retry } = state;
+  const { pauseButton, phase, paused, reduced, toggle, retry } = state;
   return (
     <div className="mt-8 flex min-h-11 flex-wrap items-end justify-end gap-2">
       <span role="status" className="rounded-sm bg-bg px-2 py-1 text-body-sm text-muted-strong">
@@ -146,13 +157,14 @@ function BackdropControls({ state }: { state: Backdrop }) {
           {hero.retry}
         </button>
       )}
-      <button ref={pauseButton} aria-pressed={frozen}
+      {!reduced && !paused && <span className="font-mono text-label-md text-muted-strong">{hero.hoverHint}</span>}
+      <button ref={pauseButton} aria-pressed={paused}
         aria-disabled={reduced || phase !== "ready"}
         aria-describedby={reduced ? "motion-note" : undefined}
         onClick={() => { if (!reduced && phase === "ready") toggle(); }}
         className={button + " cursor-pointer border-hairline-strong bg-bg hover:bg-surface"}>
-        {frozen ? <PlayIcon size={16} aria-hidden /> : <PauseIcon size={16} aria-hidden />}
-        {frozen ? hero.resume : hero.pause}
+        {paused ? <PlayIcon size={16} aria-hidden /> : <PauseIcon size={16} aria-hidden />}
+        {paused ? hero.resume : hero.pause}
       </button>
       {reduced && <span id="motion-note" className="sr-only">{hero.reduced}</span>}
     </div>
@@ -243,10 +255,27 @@ function Timezones({ reduced }: { reduced: boolean }) {
 
 export function HeroSection() {
   const reduced = useReducedMotion();
-  const backdrop = useBackdrop(reduced);
+  const [active, setActive] = useState(false);
+  const backdrop = useBackdrop(reduced, active);
   const { identity } = portfolio;
+
+  useEffect(() => {
+    const off = () => { if (document.visibilityState === "hidden") setActive(false); };
+    const blur = () => setActive(false);
+    document.addEventListener("visibilitychange", off);
+    window.addEventListener("blur", blur);
+    return () => {
+      document.removeEventListener("visibilitychange", off);
+      window.removeEventListener("blur", blur);
+    };
+  }, []);
+
   return (
     <section id="hero" tabIndex={-1} aria-labelledby="hero-title"
+      onPointerEnter={e => { if (e.pointerType === "mouse") setActive(true); }}
+      onPointerLeave={e => { if (e.pointerType === "mouse") setActive(false); }}
+      onFocus={() => setActive(true)}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActive(false); }}
       className="relative isolate scroll-mt-16 overflow-hidden border-t border-hairline bg-bg px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
       <BackdropLayer state={backdrop} />
       <div className="relative mx-auto max-w-[1200px]">

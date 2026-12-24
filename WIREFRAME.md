@@ -89,14 +89,14 @@ Mobile 390px
 | Multan, Pakistan / lead           |
 | Four facts                        |
 | [Explore Work] [Download CV]      |
-|               [Pause background]  |
+|               [Disable motion]    |
 | Multan / Visitor / more ->        |
 +-----------------------------------+
 ```
 
 **Slots.** `@paper-design/shaders-react@0.0.84` Dithering across full backdrop with --accent ink behind the veil, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction. Keep the hero fact indices neutral above the shader.
 
-**Behavior.** Verify availability before showing the live badge. Link to Work once mounted and serve /resume.pdf. Start with static dots and clock placeholders. Use native Intl.DateTimeFormat for the six zones in ARCHITECTURE.md, UTC on failure. Bottom-right Pause background stores `hamza.pause` in localStorage. Pause or reduced motion forces `speed={0}` and `frame={4200}`, running speed is 0.18. On WebGL2 failure retain dots and offer retry.
+**Behavior.** Verify availability before showing the live badge. Link to Work once mounted and serve /resume.pdf. Start with static dots and clock placeholders. Use native Intl.DateTimeFormat for the six zones in ARCHITECTURE.md, UTC on failure. The full hero, including its timezone strip, stays still until a fine pointer hovers it or keyboard focus is inside. Bottom-right Disable motion stores the opt-out in `hamza.pause`; show “Hover to animate” beside the control unless reduced motion or opt-out is active. Reduced motion, opt-out, coarse pointers, hidden tab and window blur keep motion static. First idle and explicit disable/reduced states use `speed={0}` and `frame={4200}`. Hover runs at 0.18; pointer exit stops with `speed={0}` and holds its reached frame without resetting `frame`. Keep one shader instance through hover cycles. On WebGL2 failure retain dots and offer retry.
 
 ## 02 · Selected work
 

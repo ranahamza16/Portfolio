@@ -434,7 +434,7 @@ Architectural sharpness across every container—never puffy pill cards or overs
 
 Motion obeys interface-craft restraint: animations must orient the user or demonstrate real system state, never entertain passively. Wrap the root app in `<MotionConfig reducedMotion="user">` and `<LazyMotion features={domAnimation}>`.
 - Scroll Engine: Lenis smooth scroll (lerp: 0.1, duration: 1.2) synced to Motion's frame loop (autoRaf: false); automatically bypassed when prefers-reduced-motion: reduce is active.
-- Hero Shader Control: @paper-design/shaders-react Dithering fills section 01 including the clock strip behind a 70% --bg legibility veil. Its colorFront uses --accent, defaulting to yellow with an optional orchid alternative. Within the hero, --muted resolves to --muted-strong for dial contrast. Use the scoped hero contrast adjustments above. The shader runs at calm speed={0.18}. An explicit, keyboard-accessible Pause background button in the hero bottom corner toggles speed={0} at frame={4200}, persisted in localStorage and auto-paused under reduced motion.
+- Hero Shader Control: @paper-design/shaders-react Dithering fills section 01 including the clock strip behind a 70% --bg legibility veil. Its colorFront uses --accent, defaulting to yellow with an optional orchid alternative. Within the hero, --muted resolves to --muted-strong for dial contrast. Use the scoped hero contrast adjustments above. The shader is static at frame={4200} by default; it runs at speed={0.18} only while a fine pointer hovers the hero or focus is inside it, and holds its current frame on exit. The explicit, keyboard-accessible Disable motion control opts out entirely and persists in localStorage; reduced motion and coarse pointers keep it static.
 - Interactive Micro-Timing:
 - Hover/focus border transitions: 150ms–180ms CSS transitions (transform, opacity, border-color only).
 - Tab/Nav sliding indicators (layoutId): spring { stiffness: 450, damping: 34 }.
@@ -447,7 +447,7 @@ Write like a systems engineer authoring an RFC or technical release note: concis
 - Keep all copy in `src/data/portfolio.ts`. Use only facts from ranahamza16.github.io and reuse none of its UI. Keep campus affiliations separate from employment, project URLs empty until verified and service scope, pricing and SLA as `[TODO]`.
 - Headlines: Short, declarative sentence case (Selected work, Systems & architecture, How I ship). Avoid exclamation marks and hollow superlatives ("world-class", "passionate guru", "cutting-edge synergy").
 - Project Microcopy: Lead with what the system does and the concrete runtime stack (LeadMap uses FastAPI and Celery to handle lead research in the background. It integrates Google Places and lets users configure scoring). Surface real stack labels (FASTAPI, CELERY, POSTGRESQL).
-- Action Labels: Literal verbs with directional typographic arrows (Explore LeadMap ↗, Source code ↗, Download CV ↓, Copy address, Pause background).
+- Action Labels: Literal verbs with directional typographic arrows (Explore LeadMap ↗, Source code ↗, Download CV ↓, Copy address, Disable motion, Enable motion).
 
 ## Components
 
@@ -463,7 +463,7 @@ Every interactive component MUST implement five explicit states: default, hover,
 
 
 - DO use CSS semantic tokens (var(--bg), var(--surface), var(--fg), var(--muted-strong), var(--hairline), var(--dot)) exclusively across every component.
-- DO verify Pause background freezes WebGL shaders to speed={0} and render a crisp CSS dot-grid fallback if WebGL2 fails to initialize.
+- DO verify the Disable motion control freezes the hero shader at speed={0} and render a crisp CSS dot-grid fallback if WebGL2 fails to initialize.
 - DO use @phosphor-icons/react (regular for 16px chrome, duotone for 24–32px feature icons) with aria-hidden="true" on decorative icons and explicit aria-label on icon-only buttons.
 - DO keep all verified links (ranahamxa098@gmail.com, github.com/ranahamza16, linkedin.com/in/hamza-rana16, /resume.pdf) intact and never fabricate metrics, employers, or testimonials.
 - DON'T put red (--dot) on button backgrounds, card fills, or section banners.
