@@ -148,7 +148,6 @@ export const portfolio: Portfolio = {
 };
 
 export const servicesCopy = {
-  eyebrow: "03 / SERVICES",
   heading: "Services",
   thesis: "Proposed capabilities based on the tools and projects described in this portfolio.",
   matrixLabel: "Proposed capabilities",
@@ -188,7 +187,6 @@ export const shell = {
 };
 
 export const hero = {
-  eyebrow: "01 / HERO",
   lead: "I build full-stack web applications with FastAPI and React. I’m also exploring 3D reconstruction to preserve cultural heritage.",
   available: "Available for hire",
   facts: [
@@ -219,7 +217,6 @@ export const hero = {
 };
 
 export const work = {
-  eyebrow: "02 / SELECTED WORK",
   heading: "Selected work",
   thesis: "Projects in lead research and educational data pipelines.",
   featured: "Featured",
@@ -264,7 +261,6 @@ export const work = {
 };
 
 export const systems = {
-  eyebrow: "04 / SYSTEMS & RESEARCH",
   heading: "Systems & architecture",
   abstract: "LeadMap queues research tasks and scores the results. EduIG-Pipeline turns public account data into visualizations. Follow each step to see how the data moves.",
   inspect: "Select a step to inspect it. Enter pins it. Escape clears it.",
@@ -294,7 +290,6 @@ export const systems = {
 };
 
 export const engineering = {
-  eyebrow: "05 / ENGINEERING PROCESS",
   heading: "Engineering process",
   thesis: "Here’s how I’d take a project from an initial question to a working handoff.",
   tabs: "Proposed engineering stages",
@@ -324,7 +319,6 @@ export const engineering = {
 };
 
 export const profile = {
-  eyebrow: "06 / PROFILE",
   heading: portfolio.identity.name,
   thesis: "Computer science student based in " + portfolio.identity.location + ".",
   portrait: "Portrait of " + portfolio.identity.name,
@@ -348,7 +342,6 @@ const channels = [
 ];
 
 export const contact = {
-  eyebrow: "07 / CONTACT",
   heading: "Get in touch",
   thesis: "Have a question about a project? Send me an email or connect on LinkedIn.",
   hello: "Say hello",

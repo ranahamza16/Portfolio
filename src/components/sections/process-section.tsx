@@ -1,6 +1,5 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { useRef, useState } from "react";
 import { AnimatedBackground } from "@/components/ui/animated-background";
 import { engineering, portfolio } from "@/data/portfolio";
@@ -22,8 +21,7 @@ export function ProcessSection() {
     <section id="process" tabIndex={-1} aria-labelledby="process-title"
       className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
       <div className="mx-auto max-w-[1200px]">
-        <p className="font-mono text-label-md text-muted-strong"><Eyebrow>{engineering.eyebrow}</Eyebrow></p>
-        <h2 id="process-title" className="mt-2 font-display text-headline-lg">{engineering.heading}</h2>
+        <h2 id="process-title" className="font-display text-headline-lg">{engineering.heading}</h2>
         <p className="mt-4 text-body-md text-fg-soft">{engineering.thesis}</p>
         <div ref={strip} role="tablist" aria-label={engineering.tabs}
           className="mt-8 overflow-x-auto border-y border-hairline [@media(scripting:none)]:hidden">

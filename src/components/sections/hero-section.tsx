@@ -251,7 +251,6 @@ export function HeroSection() {
       <BackdropLayer state={backdrop} />
       <div className="relative mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2 lg:grid-cols-12">
-          <p className="col-span-full font-mono text-label-md text-muted-strong">{hero.eyebrow}</p>
           <BlurFade reduced={reduced} className="min-w-0 lg:col-span-8">
             <h1 id="hero-title" className="font-display text-headline-display"
               style={{ fontSize: "clamp(2.5rem, 6vw, 4.25rem)" }}>{identity.name}</h1>

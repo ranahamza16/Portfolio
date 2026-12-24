@@ -1,6 +1,5 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/eyebrow";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -31,8 +30,7 @@ export function ProfileFaqSection({ children }: { children: ReactNode }) {
     <section id="profile" tabIndex={-1} aria-labelledby="profile-title"
       className="scroll-mt-16 border-t border-hairline px-4 py-16 md:px-6 md:py-24 lg:scroll-mt-[72px] lg:py-28">
       <div className="mx-auto max-w-[1200px]">
-        <p className="font-mono text-label-md text-muted-strong"><Eyebrow>{profile.eyebrow}</Eyebrow></p>
-        <h2 id="profile-title" className="mt-2 font-display text-headline-lg">{profile.heading}</h2>
+        <h2 id="profile-title" className="font-display text-headline-lg">{profile.heading}</h2>
         <p className="mt-4 text-body-md text-fg-soft">{profile.thesis}</p>
         <div className="mt-8 grid items-start gap-6 md:grid-cols-12">
           <Portrait />

@@ -1,4 +1,3 @@
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { BracketsCurly, ChartLineUp, Code, HardDrives } from "@phosphor-icons/react/ssr";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { portfolio, servicesCopy } from "@/data/portfolio";
@@ -14,10 +13,7 @@ export function ServicesSection() {
     >
       <div className="mx-auto max-w-[1200px]">
         <header className="grid grid-cols-1 md:grid-cols-12">
-          <p className="font-mono text-label-md text-muted-strong md:col-span-12">
-            <Eyebrow>{servicesCopy.eyebrow}</Eyebrow>
-          </p>
-          <h2 id="services-title" className="mt-2 font-display text-headline-lg md:col-span-12">
+          <h2 id="services-title" className="font-display text-headline-lg md:col-span-12">
             {servicesCopy.heading}
           </h2>
           <p className="mt-4 text-body-md text-muted-strong md:col-span-8">

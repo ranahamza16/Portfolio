@@ -7,7 +7,7 @@ Use [DESIGN.md](DESIGN.md) for tokens, [ARCHITECTURE.md](ARCHITECTURE.md) for ru
 - **Desktop ≥1024px.** Reserve a 40px left terminal gutter outside the centered 12-col `max-w-[1200px]` content frame. Allow 24px outer insets and 24px gaps. At full width each track is 78px. Fused cells meet on a shared 1px rule centered in the gap. The rail is continuous through 00–07. Numbers in it are illustrative scroll positions.
 - **Tablet 768–1023px.** Hide the rail. Use two equal tracks with 24px insets and gap. Collapse navigation into the command trigger, wrap four-up groups to two and span long text, tabs and clocks across both.
 - **Mobile 390px.** Below 768px stack one column with 16px insets (358px usable at 390px), 16px gap and no rail. Only clocks, tabs and the optional deck scroll horizontally within their bounds. Keep controls at least 44px square and wrap long strings.
-- **8px rhythm.** Full-bleed `1px solid var(--hairline)` above 01–07. Give each band 112px top and bottom on desktop, 96px tablet and 64px mobile. Start with label-md index/category, 8px to heading, 16px to thesis, 32px to content. Hero uses the sole H1, remaining bands H2. Allow 48px between major groups, 24px card padding, 16px between text blocks and 8px within action groups. Reserve the 4px micro-step for icons and badges.
+- **8px rhythm.** Full-bleed `1px solid var(--hairline)` above 01–07. Give each band 112px top and bottom on desktop, 96px tablet and 64px mobile. Start with the heading (H1 in the hero, H2 elsewhere), 16px to thesis, 32px to content. Allow 48px between major groups, 24px card padding, 16px between text blocks and 8px within action groups. Reserve the 4px micro-step for icons and badges.
 - **Surfaces.** Section 01 layers a 70% --bg veil between full-bleed Dithering and all content, including the timezone strip. Use --bg canvas, --fg titles and --fg-soft body. Cards use --surface with 1px --hairline and 8px radius, zero for fused cells. All card secondary text uses --muted-strong. Reserve --muted for canvas ticks and line numbers. No shadows. Use --dot only for the .hamza dev period, live pulse, terminal caret and a single diagram focal point. Apply DESIGN.md light and default orchid mappings without changing geometry.
 
 ## Type schedule
@@ -33,7 +33,7 @@ Apply these states to every applicable slot below. Static text and structural ce
 | State | Visual and interaction contract |
 |---|---|
 | default | Primary --fg fill with --bg ink. Secondary --bg with --fg ink and 1px --hairline-strong. Buttons 44px high, 12px × 20px padding, 4px radius. Status badges 4px × 12px, 9999px radius. |
-| Accent | Start with data-accent="orchid". Restore hamza.accent after mount or retain the session choice if storage fails. Use --accent for the numeric eyebrow prefix outside section 01 and the slots below. Maintain 4.5:1 contrast in dark and light. Toggle off to restore the original grayscale styles. Keep --fg focus rings, surfaces, geometry and motion unchanged. |
+| Accent | Start with data-accent="orchid". Restore hamza.accent after mount or retain the session choice if storage fails. Use --accent for the slots below. Maintain 4.5:1 contrast in dark and light. Toggle off to restore the original grayscale styles. Keep --fg focus rings, surfaces, geometry and motion unchanged. |
 | hover | Primary fill becomes --fg-soft, secondary becomes --surface. Strengthen interactive borders to --hairline-strong over 180ms. Underline text links with --accent in orchid mode. |
 | focus-visible | Immediate 2px solid var(--fg) outline, 2px offset, clear of sticky header and clipping. Match pointer disclosures on focus. |
 | active / pressed | Strong border and visible underline, check or expanded indicator. Expose current, selected, expanded or pressed semantics as appropriate. Use stiffness 450 and damping 34 for moving selection indicators. |
@@ -77,16 +77,15 @@ Mobile 390px
 ```text
 Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
-|023 | 01 / HERO (12)                       Dithering across full backdrop   |
+|023 | Hamza Rana / lead (8)                Dithering across full backdrop   |
 |    | Status + Multan, Pakistan (8)             Four short facts (4)        |
-|    | Hamza Rana / lead / [Explore Work] [Download CV] (8)       [Pause]    |
+|    | [Explore Work] [Download CV] (8)                           [Pause]    |
 |    | Multan / Visitor / San Francisco / New York / London / Dubai (12)     |
 +----+-----------------------------------------------------------------------+
 
 Mobile 390px
 +-----------------------------------+
-| 01 / HERO   Status if verified    |
-| Hamza Rana                        |
+| Hamza Rana     Status if verified |
 | Multan, Pakistan / lead           |
 | Four facts                        |
 | [Explore Work] [Download CV]      |
@@ -95,7 +94,7 @@ Mobile 390px
 +-----------------------------------+
 ```
 
-**Slots.** `@paper-design/shaders-react@0.0.84` Dithering across full backdrop with --accent ink behind the veil, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction. Keep the hero eyebrow and fact indices neutral above the shader.
+**Slots.** `@paper-design/shaders-react@0.0.84` Dithering across full backdrop with --accent ink behind the veil, `@magicui/dot-pattern` fallback, `@magicui/blur-fade` on entry. Motion Primitives `sliding-number` owns clock digits. `@unlumen/progressive-blur` marks overflowing strip edges. The four facts cover FastAPI, React, IT infrastructure and 3D reconstruction. Keep the hero fact indices neutral above the shader.
 
 **Behavior.** Verify availability before showing the live badge. Link to Work once mounted and serve /resume.pdf. Start with static dots and clock placeholders. Use native Intl.DateTimeFormat for the six zones in ARCHITECTURE.md, UTC on failure. Bottom-right Pause background stores `hamza.pause` in localStorage. Pause or reduced motion forces `speed={0}` and `frame={4200}`, running speed is 0.18. On WebGL2 failure retain dots and offer retry.
 
@@ -106,7 +105,7 @@ Mobile 390px
 ```text
 Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
-|045 | 02 / SELECTED WORK + heading and thesis (12)                          |
+|045 | Heading and thesis (12)                                               |
 |    | LeadMap (6)                       | EduIG-Pipeline (6)                |
 |    | Image / title / summary / tags    | Image / title / summary / tags    |
 |    | [Explore LeadMap]                 | [Explore EduIG-Pipeline]          |
@@ -116,7 +115,6 @@ Desktop 12-col | 40px rail | spans in parentheses
 
 Mobile 390px
 +-----------------------------------+
-| 02 / SELECTED WORK                |
 | Heading / thesis                  |
 | LeadMap image / summary / tags    |
 | [Explore LeadMap]                 |
@@ -138,7 +136,7 @@ Mobile 390px
 ```text
 Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
-|067 | 03 / SERVICES + heading and thesis (12)                               |
+|067 | Heading and thesis (12)                                               |
 |    | 01 Web (3)      | 02 APIs (3)     | 03 Data (3)     | 04 IT (3)       |
 |    | Icon / H3       | Icon / H3       | Icon / H3       | Icon / H3       |
 |    | Description     | Description     | Description     | Description     |
@@ -146,7 +144,6 @@ Desktop 12-col | 40px rail | spans in parentheses
 
 Mobile 390px
 +-----------------------------------+
-| 03 / SERVICES                     |
 | Heading / thesis                  |
 | 01 Full-Stack Web Development     |
 | 02 Backend APIs & Task Queues     |
@@ -166,7 +163,7 @@ Mobile 390px
 ```text
 Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
-|089 | 04 / SYSTEMS & RESEARCH (12)  Heading + abstract (8)                  |
+|089 | Heading (12) + abstract (8)                                           |
 |    | LeadMap trace (6)                 | EduIG-Pipeline rig (6)            |
 |    | [Node] -> [Node] / details        | [Stage] / isometric SVG / details |
 |    | Fig. 1 if verified (12)   chart + table / sparkline + table           |
@@ -174,7 +171,6 @@ Desktop 12-col | 40px rail | spans in parentheses
 
 Mobile 390px
 +-----------------------------------+
-| 04 / SYSTEMS & RESEARCH           |
 | Heading / abstract                |
 | LeadMap trace / node list         |
 | Selected node details             |
@@ -196,14 +192,13 @@ Mobile 390px
 ```text
 Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
-|111 | 05 / ENGINEERING PROCESS + heading and thesis (12)                    |
+|111 | Heading and thesis (12)                                               |
 |    | 01 Spec (3)     | 02 Build (3)    | 03 Deploy (3)   | 04 Monitor (3)  |
 |    | Selected stage (12)   title / explanation / handoff                   |
 +----+-----------------------------------------------------------------------+
 
 Mobile 390px
 +-----------------------------------+
-| 05 / ENGINEERING PROCESS          |
 | Heading / thesis                  |
 | [Spec] [Build] [Deploy] [Monitor] |
 | Selected stage                    |
@@ -222,7 +217,7 @@ Mobile 390px
 ```text
 Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
-|133 | 06 / PROFILE + heading and thesis (12)                                |
+|133 | Heading and thesis (12)                                               |
 |    | Portrait (4)      Biography / education / skills / links (8)          |
 |    | Campus affiliations (6)           | 90-day activity if verified (6)   |
 |    | FAQ 01-05 (12)   question                                    [+]      |
@@ -230,7 +225,6 @@ Desktop 12-col | 40px rail | spans in parentheses
 
 Mobile 390px
 +-----------------------------------+
-| 06 / PROFILE                      |
 | Heading / thesis                  |
 | Portrait / bio / education        |
 | Skills / CV / GitHub / LinkedIn   |
@@ -252,7 +246,7 @@ Mobile 390px
 ```text
 Desktop 12-col | 40px rail | spans in parentheses
 +----+-----------------------------------------------------------------------+
-|155 | 07 / CONTACT + heading and thesis (12)                                |
+|155 | Heading and thesis (12)                                               |
 |    | [Say hello] (6)                   | Email + [Copy address] (6)        |
 |    | Phone / GitHub / LinkedIn (12)                                        |
 |    | Navigate (3)    | Projects (3)    | Capabilities (3)| Connect (3)     |
@@ -260,7 +254,6 @@ Desktop 12-col | 40px rail | spans in parentheses
 
 Mobile 390px
 +-----------------------------------+
-| 07 / CONTACT                      |
 | Heading / thesis                  |
 | [Say hello]                       |
 | ranahamxa098@gmail.com            |
